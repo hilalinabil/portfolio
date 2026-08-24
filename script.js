@@ -12,7 +12,11 @@ const categoryTranslations = {
         database: "Database",
         cloud: "Cloud",
         devops: "DevOps",
-        tools: "Tools"
+        tools: "Tools",
+        observability: "Observability",
+        security: "Security",
+        architecture: "Architecture",
+        ai: "AI & ML"
     },
     fr: {
         frontend: "Frontend",
@@ -20,286 +24,895 @@ const categoryTranslations = {
         database: "Bases de données",
         cloud: "Cloud",
         devops: "DevOps",
-        tools: "Outils"
+        tools: "Outils",
+        observability: "Observabilité",
+        security: "Sécurité",
+        architecture: "Architecture",
+        ai: "IA & ML"
     }
 };
 
 const skillsData = [
-    { name: "Java & Spring Boot 3", category: "Backend", level: 90, icon: "server" },
-    { name: "Spring Security & JWT", category: "Backend", level: 88, icon: "lock" },
-    { name: "Node.js & Express.js", category: "Backend", level: 85, icon: "cpu" },
-    { name: "PHP & Symfony 7", category: "Backend", level: 80, icon: "globe" },
-    { name: "Python (FastAPI / ML)", category: "Backend", level: 82, icon: "terminal" },
-    { name: "C++ (OOP Foundations)", category: "Backend", level: 80, icon: "code" },
-    { name: "React.js", category: "Frontend", level: 85, icon: "code" },
-    { name: "JavaScript (ES6+)", category: "Frontend", level: 90, icon: "code-2" },
-    { name: "HTML5 & CSS3", category: "Frontend", level: 92, icon: "layers" },
-    { name: "Bootstrap / Tailwind CSS", category: "Frontend", level: 88, icon: "palette" },
-    { name: "PyQt5 (Desktop GUI)", category: "Frontend", level: 80, icon: "monitor" },
-    { name: "MongoDB (NoSQL)", category: "Database", level: 85, icon: "database" },
-    { name: "MySQL & PostgreSQL", category: "Database", level: 84, icon: "database" },
-    { name: "Hibernate ORM / JPA", category: "Database", level: 88, icon: "layers" },
-    { name: "REST APIs & Web Services", category: "Cloud", level: 90, icon: "shuffle" },
-    { name: "Docker Containerization", category: "DevOps", level: 80, icon: "box" },
-    { name: "Nginx Reverse Proxy", category: "DevOps", level: 75, icon: "shuffle" },
-    { name: "Unix & Bash Shell", category: "DevOps", level: 82, icon: "terminal" },
-    { name: "Git & GitHub", category: "Tools", level: 90, icon: "git-branch" },
-    { name: "Maven / Composer / npm", category: "Tools", level: 85, icon: "package" },
-    { name: "Insomnia / Postman", category: "Tools", level: 88, icon: "check-circle" }
+    {
+        "name": "Prometheus & Grafana Telemetry",
+        "category": "Observability",
+        "level": 90,
+        "icon": "activity"
+    },
+    {
+        "name": "Node Exporter & System Metrics",
+        "category": "Observability",
+        "level": 85,
+        "icon": "cpu"
+    },
+    {
+        "name": "Spring Boot Actuator & Health Probes",
+        "category": "Observability",
+        "level": 88,
+        "icon": "shield-check"
+    },
+    {
+        "name": "Docker & Docker Compose",
+        "category": "DevOps",
+        "level": 90,
+        "icon": "box"
+    },
+    {
+        "name": "Nginx Reverse Proxy",
+        "category": "DevOps",
+        "level": 82,
+        "icon": "shuffle"
+    },
+    {
+        "name": "Unix & Bash Shell Scripting",
+        "category": "DevOps",
+        "level": 85,
+        "icon": "terminal"
+    },
+    {
+        "name": "Spring Security & JWT Stateless Auth",
+        "category": "Security",
+        "level": 90,
+        "icon": "lock"
+    },
+    {
+        "name": "Role-Based Access Control (RBAC)",
+        "category": "Security",
+        "level": 92,
+        "icon": "shield"
+    },
+    {
+        "name": "Helmet & OWASP Security Hardening",
+        "category": "Security",
+        "level": 85,
+        "icon": "key"
+    },
+    {
+        "name": "express-validator & Zod Schemas",
+        "category": "Security",
+        "level": 88,
+        "icon": "check-circle"
+    },
+    {
+        "name": "Clean Architecture (4-Tier)",
+        "category": "Architecture",
+        "level": 90,
+        "icon": "layers"
+    },
+    {
+        "name": "Hexagonal Architecture (Ports & Adapters)",
+        "category": "Architecture",
+        "level": 88,
+        "icon": "cpu"
+    },
+    {
+        "name": "Domain-Driven Design (DDD)",
+        "category": "Architecture",
+        "level": 85,
+        "icon": "git-branch"
+    },
+    {
+        "name": "Modular Monolith & Microservices",
+        "category": "Architecture",
+        "level": 88,
+        "icon": "boxes"
+    },
+    {
+        "name": "Java 21 & Spring Boot 3",
+        "category": "Backend",
+        "level": 92,
+        "icon": "server"
+    },
+    {
+        "name": "Node.js & Express.js (Layered API)",
+        "category": "Backend",
+        "level": 88,
+        "icon": "cpu"
+    },
+    {
+        "name": "Python 3 & FastAPI",
+        "category": "Backend",
+        "level": 84,
+        "icon": "terminal"
+    },
+    {
+        "name": "PHP 8.2 & Symfony 7",
+        "category": "Backend",
+        "level": 80,
+        "icon": "globe"
+    },
+    {
+        "name": "C++ (OOP & System Programming)",
+        "category": "Backend",
+        "level": 82,
+        "icon": "code"
+    },
+    {
+        "name": "Socket.IO & WebSockets",
+        "category": "Backend",
+        "level": 85,
+        "icon": "radio"
+    },
+    {
+        "name": "Q-Learning Reinforcement Learning",
+        "category": "AI",
+        "level": 85,
+        "icon": "brain"
+    },
+    {
+        "name": "OpenAI GPT-4o-mini API Integration",
+        "category": "AI",
+        "level": 88,
+        "icon": "sparkles"
+    },
+    {
+        "name": "AI Vector Skill Matching",
+        "category": "AI",
+        "level": 82,
+        "icon": "zap"
+    },
+    {
+        "name": "Prompt Engineering & Architecture",
+        "category": "AI",
+        "level": 92,
+        "icon": "message-square"
+    },
+    {
+        "name": "React.js & TypeScript",
+        "category": "Frontend",
+        "level": 88,
+        "icon": "code-2"
+    },
+    {
+        "name": "Leaflet GIS & OpenStreetMap",
+        "category": "Frontend",
+        "level": 86,
+        "icon": "map-pin"
+    },
+    {
+        "name": "Material UI & Tailwind CSS 4",
+        "category": "Frontend",
+        "level": 88,
+        "icon": "palette"
+    },
+    {
+        "name": "HTML5, CSS3 & Glassmorphism UI",
+        "category": "Frontend",
+        "level": 92,
+        "icon": "layers"
+    },
+    {
+        "name": "PyQt5 (Desktop GUI Development)",
+        "category": "Frontend",
+        "level": 82,
+        "icon": "monitor"
+    },
+    {
+        "name": "MySQL 8 & PostgreSQL",
+        "category": "Database",
+        "level": 86,
+        "icon": "database"
+    },
+    {
+        "name": "MongoDB & Mongoose (NoSQL)",
+        "category": "Database",
+        "level": 88,
+        "icon": "database"
+    },
+    {
+        "name": "Hibernate ORM & Spring Data JPA",
+        "category": "Database",
+        "level": 90,
+        "icon": "layers"
+    },
+    {
+        "name": "Git, GitHub & CI/CD Pipelines",
+        "category": "Tools",
+        "level": 92,
+        "icon": "git-branch"
+    },
+    {
+        "name": "Maven / Composer / npm",
+        "category": "Tools",
+        "level": 85,
+        "icon": "package"
+    },
+    {
+        "name": "Insomnia / Postman API Testing",
+        "category": "Tools",
+        "level": 88,
+        "icon": "check-circle"
+    }
 ];
 
 const portfolioData = {
-    en: {
-        fullName: "Nabil Hilali",
-        title: "Software Engineer",
-        email: "hilali.nabil.pro@gmail.com",
-        phone: "+212 649 348 337",
-        github: "https://github.com/hilalinabil",
-        linkedin: "https://linkedin.com/in/hilali-nabil-127639355",
-        location: "Casablanca, Morocco",
-        bio: "Software Engineer specializing in full-stack web architectures, secure enterprise backend systems, and intelligent algorithm design. Experienced with Java/Spring Boot, Node.js, PHP/Symfony, and Python/Q-Learning optimization solvers.",
-        stats: [
-            { value: "2", label: "Internships Completed" },
-            { value: "16", label: "Projects Completed" },
-            { value: "30+", label: "Tech Stack Tools" },
-            { value: "5", label: "Certifications" }
-        ],
-        skills: skillsData,
-        projects: [
+    "en": {
+        "fullName": "Nabil Hilali",
+        "title": "Software Engineer & Full Stack Developer",
+        "email": "hilali.nabil.pro@gmail.com",
+        "phone": "+212 649 348 337",
+        "github": "https://github.com/hilalinabil",
+        "linkedin": "https://linkedin.com/in/hilali-nabil-127639355",
+        "location": "Casablanca, Morocco",
+        "bio": "Software Engineering student specializing in backend architecture, full-stack web development, DevOps containerization, and prompt engineering.",
+        "stats": [
             {
-                title: "GIS Fiber Optic Network Management",
-                category: "Full Stack",
-                description: "A secure, role-based live geographic topology platform and analytical dashboard for managing enterprise telecom infrastructure.",
-                technologies: ["Spring Boot 3", "MongoDB", "React.js", "Leaflet", "Tailwind CSS 4", "Docker"],
-                features: [
+                "label": "Years Experience",
+                "value": "2+"
+            },
+            {
+                "label": "Projects Completed",
+                "value": "18+"
+            },
+            {
+                "label": "Certifications",
+                "value": "5"
+            },
+            {
+                "label": "Core Technologies",
+                "value": "15+"
+            }
+        ],
+        "skills": [
+            {
+                "name": "Prometheus & Grafana Telemetry",
+                "category": "Observability",
+                "level": 90,
+                "icon": "activity"
+            },
+            {
+                "name": "Node Exporter & System Metrics",
+                "category": "Observability",
+                "level": 85,
+                "icon": "cpu"
+            },
+            {
+                "name": "Spring Boot Actuator & Health Probes",
+                "category": "Observability",
+                "level": 88,
+                "icon": "shield-check"
+            },
+            {
+                "name": "Docker & Docker Compose",
+                "category": "DevOps",
+                "level": 90,
+                "icon": "box"
+            },
+            {
+                "name": "Nginx Reverse Proxy",
+                "category": "DevOps",
+                "level": 82,
+                "icon": "shuffle"
+            },
+            {
+                "name": "Unix & Bash Shell Scripting",
+                "category": "DevOps",
+                "level": 85,
+                "icon": "terminal"
+            },
+            {
+                "name": "Spring Security & JWT Stateless Auth",
+                "category": "Security",
+                "level": 90,
+                "icon": "lock"
+            },
+            {
+                "name": "Role-Based Access Control (RBAC)",
+                "category": "Security",
+                "level": 92,
+                "icon": "shield"
+            },
+            {
+                "name": "Helmet & OWASP Security Hardening",
+                "category": "Security",
+                "level": 85,
+                "icon": "key"
+            },
+            {
+                "name": "express-validator & Zod Schemas",
+                "category": "Security",
+                "level": 88,
+                "icon": "check-circle"
+            },
+            {
+                "name": "Clean Architecture (4-Tier)",
+                "category": "Architecture",
+                "level": 90,
+                "icon": "layers"
+            },
+            {
+                "name": "Hexagonal Architecture (Ports & Adapters)",
+                "category": "Architecture",
+                "level": 88,
+                "icon": "cpu"
+            },
+            {
+                "name": "Domain-Driven Design (DDD)",
+                "category": "Architecture",
+                "level": 85,
+                "icon": "git-branch"
+            },
+            {
+                "name": "Modular Monolith & Microservices",
+                "category": "Architecture",
+                "level": 88,
+                "icon": "boxes"
+            },
+            {
+                "name": "Java 21 & Spring Boot 3",
+                "category": "Backend",
+                "level": 92,
+                "icon": "server"
+            },
+            {
+                "name": "Node.js & Express.js (Layered API)",
+                "category": "Backend",
+                "level": 88,
+                "icon": "cpu"
+            },
+            {
+                "name": "Python 3 & FastAPI",
+                "category": "Backend",
+                "level": 84,
+                "icon": "terminal"
+            },
+            {
+                "name": "PHP 8.2 & Symfony 7",
+                "category": "Backend",
+                "level": 80,
+                "icon": "globe"
+            },
+            {
+                "name": "C++ (OOP & System Programming)",
+                "category": "Backend",
+                "level": 82,
+                "icon": "code"
+            },
+            {
+                "name": "Socket.IO & WebSockets",
+                "category": "Backend",
+                "level": 85,
+                "icon": "radio"
+            },
+            {
+                "name": "Q-Learning Reinforcement Learning",
+                "category": "AI",
+                "level": 85,
+                "icon": "brain"
+            },
+            {
+                "name": "OpenAI GPT-4o-mini API Integration",
+                "category": "AI",
+                "level": 88,
+                "icon": "sparkles"
+            },
+            {
+                "name": "AI Vector Skill Matching",
+                "category": "AI",
+                "level": 82,
+                "icon": "zap"
+            },
+            {
+                "name": "Prompt Engineering & Architecture",
+                "category": "AI",
+                "level": 92,
+                "icon": "message-square"
+            },
+            {
+                "name": "React.js & TypeScript",
+                "category": "Frontend",
+                "level": 88,
+                "icon": "code-2"
+            },
+            {
+                "name": "Leaflet GIS & OpenStreetMap",
+                "category": "Frontend",
+                "level": 86,
+                "icon": "map-pin"
+            },
+            {
+                "name": "Material UI & Tailwind CSS 4",
+                "category": "Frontend",
+                "level": 88,
+                "icon": "palette"
+            },
+            {
+                "name": "HTML5, CSS3 & Glassmorphism UI",
+                "category": "Frontend",
+                "level": 92,
+                "icon": "layers"
+            },
+            {
+                "name": "PyQt5 (Desktop GUI Development)",
+                "category": "Frontend",
+                "level": 82,
+                "icon": "monitor"
+            },
+            {
+                "name": "MySQL 8 & PostgreSQL",
+                "category": "Database",
+                "level": 86,
+                "icon": "database"
+            },
+            {
+                "name": "MongoDB & Mongoose (NoSQL)",
+                "category": "Database",
+                "level": 88,
+                "icon": "database"
+            },
+            {
+                "name": "Hibernate ORM & Spring Data JPA",
+                "category": "Database",
+                "level": 90,
+                "icon": "layers"
+            },
+            {
+                "name": "Git, GitHub & CI/CD Pipelines",
+                "category": "Tools",
+                "level": 92,
+                "icon": "git-branch"
+            },
+            {
+                "name": "Maven / Composer / npm",
+                "category": "Tools",
+                "level": 85,
+                "icon": "package"
+            },
+            {
+                "name": "Insomnia / Postman API Testing",
+                "category": "Tools",
+                "level": 88,
+                "icon": "check-circle"
+            }
+        ],
+        "projects": [
+            {
+                "title": "Enterprise Transport Management System (TMS)",
+                "category": "Full Stack",
+                "description": "Production-ready enterprise transport and fleet management system built with Spring Boot 3, Java 21, React, and TypeScript featuring real-time tracking, RBAC security, and an observability stack.",
+                "technologies": [
+                    "Java 21",
+                    "Spring Boot 3",
+                    "React.js",
+                    "TypeScript",
+                    "Docker Compose",
+                    "Prometheus",
+                    "Grafana",
+                    "Leaflet",
+                    "MySQL",
+                    "JWT"
+                ],
+                "features": [
+                    "Modular monolith core (Spring Boot 3 / Java 21) with autonomous authentication & notification microservices",
+                    "Interactive live fleet & mission map integration powered by Leaflet & TypeScript UI",
+                    "Enterprise RBAC security layer with JWT tokens and granular role-based access",
+                    "Full containerized deployment with Docker Compose, Nginx, Prometheus, and Grafana monitoring"
+                ],
+                "github": "https://github.com/hilalinabil/TransportMangingSystem-TMS-",
+                "demo": "#",
+                "image": "assets/project16.png"
+            },
+            {
+                "title": "Secure Task Management System & DevOps Stack",
+                "category": "Full Stack",
+                "description": "Containerized task management system designed with layered architecture, express-validator, JWT security, Docker isolation, and Prometheus monitoring.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MySQL 8",
+                    "Docker",
+                    "Nginx",
+                    "Prometheus",
+                    "Node Exporter",
+                    "JWT",
+                    "Helmet"
+                ],
+                "features": [
+                    "Layered Node.js / Express architecture with MySQL 8 persistence and schema validation",
+                    "Hardened application security using Helmet headers, bcryptjs, express-validator, and JWT authentication",
+                    "Production-grade Docker Compose setup with Nginx reverse proxy and custom health checks",
+                    "Prometheus & Node Exporter monitoring integration for real-time infrastructure metrics"
+                ],
+                "github": "https://github.com/hilalinabil/devops-task-manager",
+                "demo": "#",
+                "image": "assets/project17.png"
+            },
+            {
+                "title": "GIS Fiber Optic Network Management",
+                "category": "Full Stack",
+                "description": "A secure, role-based live geographic topology platform and analytical dashboard for managing enterprise telecom infrastructure.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "MongoDB",
+                    "React.js",
+                    "Leaflet",
+                    "Tailwind CSS 4",
+                    "Docker"
+                ],
+                "features": [
                     "GIS mapping using Leaflet & OpenStreetMap for real-time SVG status-glow nodes",
                     "Stateful RBAC security layer using Spring Security and JSON Web Tokens (JWT)",
                     "Live network analytics dashboard using Recharts for utilization and capacity distribution",
                     "Persistent administrative audit log for field activities and fiber cuts"
                 ],
-                github: "https://github.com/hilalinabil/telecom_application",
-                demo: "#",
-                image: "assets/project1.png"
+                "github": "https://github.com/hilalinabil/telecom_application",
+                "demo": "#",
+                "image": "assets/project1.png"
             },
             {
-                title: "Clean Architecture E-Commerce Core",
-                category: "Backend",
-                description: "A highly decoupled and scalable DDD e-commerce platform core built using Hexagonal Architecture patterns.",
-                technologies: ["Java", "Spring Boot 3", "Spring Security", "Spring Data JPA", "MySQL", "Hibernate"],
-                features: [
-                    "Domain-Driven Design with 10 pure Java domain entities completely decoupled from frameworks",
-                    "Swappable database adapter layer supporting seamless switching between MySQL and H2",
-                    "Dual-segmented JWT filter chains separating Admin and Client API routes",
-                    "Non-blocking asynchronous email notification pipelines running on Spring task execution pools"
+                "title": "Clean Architecture E-Commerce Core",
+                "category": "Backend",
+                "description": "An enterprise-ready backend REST API for an e-commerce platform built strictly following Clean Architecture and DDD principles.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "Java 17",
+                    "Spring Security",
+                    "JWT",
+                    "Spring Data JPA",
+                    "MySQL",
+                    "H2",
+                    "Maven"
                 ],
-                github: "https://github.com/hilalinabil/realPrjt_backend",
-                demo: "#",
-                image: "assets/project2.png"
+                "features": [
+                    "Decoupled 4-tier Clean Architecture (Domain, Use Cases, Infrastructure, Presentation)",
+                    "JWT Authentication & Authorization with granular Role-Based Access Control",
+                    "Order state machine management with dynamic catalog querying",
+                    "Dual persistence profile support for H2 in-memory testing and MySQL production"
+                ],
+                "github": "https://github.com/hilalinabil/realPrjt_backend",
+                "demo": "#",
+                "image": "assets/project2.png"
             },
             {
-                title: "AI-Powered Freelance Marketplace",
-                category: "Full Stack",
-                description: "A microservices-backed freelance matching platform with glassmorphic UI and real-time AI skill alignment service.",
-                technologies: ["Spring Boot 3", "Spring Security", "MySQL", "FastAPI", "Python", "Thymeleaf", "Bootstrap 5"],
-                features: [
-                    "FastAPI Python microservice for semantic skill matching with Jaccard similarity fallback in Java",
-                    "Aesthetically premium glassmorphic dark-theme UI built using server-side Thymeleaf templates",
-                    "Dual SecurityFilterChains isolating standard user workflows from administrative panels",
-                    "Automated database seeding of 24 core technology skills and 8 categories at server startup"
+                "title": "AI-Powered Freelance Marketplace",
+                "category": "Full Stack",
+                "description": "A modern job-matching platform connecting clients with freelancers featuring AI matching scoring and glassmorphic UI.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "FastAPI",
+                    "Python",
+                    "MySQL",
+                    "Bootstrap 5",
+                    "Thymeleaf",
+                    "JavaScript"
                 ],
-                github: "https://github.com/hilalinabil/freelance_Plat",
-                demo: "#",
-                image: "assets/project3.png"
+                "features": [
+                    "Polyglot backend architecture combining Spring Boot business logic with FastAPI AI service",
+                    "AI recommendation engine evaluating candidate-job skill vector similarity",
+                    "Responsive Glassmorphic web UI built with Thymeleaf, Bootstrap 5 and CSS custom properties",
+                    "Role-based dashboards for Client job postings and Freelancer proposal submissions"
+                ],
+                "github": "https://github.com/hilalinabil/freelance_Plat",
+                "demo": "#",
+                "image": "assets/project3.png"
             },
             {
-                title: "Hexagonal Invoice Management Engine",
-                category: "Backend",
-                description: "A modular, clean-architecture enterprise billing engine enforcing strict domain boundaries and transaction safety.",
-                technologies: ["Spring Boot 3", "Spring Security", "Spring Data JPA", "H2 Database", "Hibernate", "Lombok"],
-                features: [
-                    "Hexagonal (Ports & Adapters) Architecture completely isolating core domain from frameworks",
-                    "High-precision billing engine utilizing BigDecimal rounding configurations to eliminate float errors",
-                    "Stateless JWT authentication enforcing custom roles (ROLE_ADMIN vs. ROLE_USER)",
-                    "Exposed CRUD and patch endpoints tracking invoice lifecycle states (Pending, Paid, Rejected)"
+                "title": "Hexagonal Invoice Management Engine",
+                "category": "Backend",
+                "description": "A domain-driven billing & invoicing engine built using Hexagonal Architecture (Ports and Adapters) for financial operations.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "Java 17",
+                    "Spring Data JPA",
+                    "H2 Database",
+                    "REST API",
+                    "Maven"
                 ],
-                github: "https://github.com/hilalinabil/invoice_management",
-                demo: "#",
-                image: "assets/project4.png"
+                "features": [
+                    "Hexagonal Architecture isolating core domain logic from external frameworks via Ports & Adapters",
+                    "Automated PDF invoice generation and tax calculation engines",
+                    "Comprehensive RESTful API for invoice lifecycle management (Draft, Sent, Paid, Overdue)",
+                    "Unit & Integration test coverage for domain rules and adapter persistence"
+                ],
+                "github": "https://github.com/hilalinabil/invoice_management",
+                "demo": "#",
+                "image": "assets/project4.png"
             },
             {
-                title: "AI-Powered Task Management API",
-                category: "Backend",
-                description: "A task management REST API integrated with OpenAI GPT-4o-mini to provide intelligent priority analysis and chat guidance.",
-                technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "OpenAI API", "JWT", "bcrypt"],
-                features: [
-                    "OpenAI GPT-4o-mini integration for productivity insights and customized recommendations",
-                    "Context-aware AI chat assistant with role prompting for task organization advice",
-                    "Secure JWT-based bearer authentication with 7-day expiration and 10-round bcrypt hashing",
-                    "Full CRUD task management with user-specific data isolation and status/priority filtering"
+                "title": "AI-Powered Task Management API",
+                "category": "Backend",
+                "description": "RESTful API with OpenAI GPT-4o-mini integration for automated task categorization, priority estimation, and smart subtask breakdown.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "OpenAI API",
+                    "JWT",
+                    "ES6 Modules"
                 ],
-                github: "https://github.com/hilalinabil/task_manager_AI",
-                demo: "#",
-                image: "assets/project5.png"
+                "features": [
+                    "Integration with OpenAI GPT-4o-mini for intelligent task summarization and auto-tagging",
+                    "JWT-authenticated user sessions with password encryption via bcrypt",
+                    "MongoDB Mongoose models with validation and index optimization",
+                    "Modular controller-service-repository pattern with global error handling"
+                ],
+                "github": "https://github.com/hilalinabil/task_manager_AI",
+                "demo": "#",
+                "image": "assets/project5.png"
             },
             {
-                title: "Intelligent Warehouse Route Optimizer",
-                category: "Full Stack",
-                description: "An industrial-grade warehouse management system featuring PyQt5 GUI and Q-learning pathfinding optimization.",
-                technologies: ["Python 3", "PyQt5", "Q-Learning", "SQLite", "MongoDB", "Pandas"],
-                features: [
-                    "Q-Learning reinforcement learning algorithm to optimize picker routes and minimize travel distance",
-                    "Multi-threaded background worker threads (QThread) to ensure non-blocking UI rendering",
-                    "Multi-database connection support (SQLite, MongoDB, MySQL, PostgreSQL) using factory pattern",
-                    "Excel data import/export pipeline for batch shipments, products, and order histories"
+                "title": "Task Manager REST API with JWT Auth",
+                "category": "Backend",
+                "description": "Robust backend API using Node.js, Express, and MongoDB with secure token-based user authentication and task CRUD endpoints.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "JWT",
+                    "bcryptjs",
+                    "CORS",
+                    "dotenv"
                 ],
-                github: "https://github.com/hilalinabil/stage",
-                demo: "#",
-                image: "assets/project6.png"
+                "features": [
+                    "Token-based user registration and login workflows using JWT and bcrypt password hashing",
+                    "MongoDB Mongoose schema models for decoupled user task ownership",
+                    "Protected RESTful endpoints with custom authentication middleware",
+                    "Comprehensive Postman/Insomnia testing suite for validation"
+                ],
+                "github": "https://github.com/hilalinabil/task_manager_backend",
+                "demo": "#",
+                "image": "assets/project18.png"
             },
             {
-                title: "Hospital Management Desktop App",
-                category: "Full Stack",
-                description: "A medical records desktop application using JavaFX and Hibernate ORM for relational mapping.",
-                technologies: ["Java", "JavaFX", "Hibernate ORM", "JPA", "MySQL", "Lombok"],
-                features: [
-                    "Complex domain model with 6 JPA entities establishing bidirectional relationships and cascade operations",
-                    "Treatments mapping utilizing EAGER fetch strategy and unique constraints on clinical records",
-                    "Modular service layer interfaces with custom AppException handling and data validation helpers",
-                    "Lombok annotations integrated to eliminate boilerplate code and reduce codebase footprint"
+                "title": "Intelligent Warehouse Route Optimizer",
+                "category": "Full Stack",
+                "description": "Desktop warehouse management application featuring Q-Learning reinforcement learning to compute optimal picking routes and lower logistics costs.",
+                "technologies": [
+                    "Python 3",
+                    "PyQt5",
+                    "Q-Learning AI",
+                    "SQLite",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "Pandas"
                 ],
-                github: "https://github.com/hilalinabil/Javafx",
-                demo: "#",
-                image: "assets/project7.png"
+                "features": [
+                    "Q-Learning agent calculating shortest picker traversal paths in complex warehouse grids",
+                    "PyQt5 desktop application supporting dynamic multi-database connections via Factory pattern",
+                    "Background threading with QThread to prevent UI freezing during AI route computation",
+                    "Export and analytics pipeline integrating Pandas and Excel file generation"
+                ],
+                "github": "https://github.com/hilalinabil/stage",
+                "demo": "#",
+                "image": "assets/project6.png"
             },
             {
-                title: "Real-Time Chat App Backend",
-                category: "Backend",
-                description: "A WebSocket-enabled messaging backend supporting bidirectional message broadcasting and user-specific rooms.",
-                technologies: ["Node.js", "Express.js", "Socket.IO", "MongoDB", "Mongoose", "JWT", "Zod"],
-                features: [
-                    "Socket.IO integration for sub-millisecond event-driven bidirectional message transmissions",
-                    "Input data validation and sanitization using Zod schemas to protect backend APIs",
-                    "Secure REST API endpoints with JWT bearer validation and 1-hour expiration limits",
-                    "Abstracted service layer with placeholders for Firebase push and AWS S3 storage integrations"
+                "title": "Hospital Management Desktop App",
+                "category": "Full Stack",
+                "description": "Desktop management system for healthcare institutions covering patient records, appointment scheduling, and doctor dispatch.",
+                "technologies": [
+                    "Java",
+                    "JavaFX",
+                    "Hibernate ORM",
+                    "JPA",
+                    "MySQL",
+                    "Maven",
+                    "Lombok"
                 ],
-                github: "https://github.com/hilalinabil/chat_backend",
-                demo: "#",
-                image: "assets/project8.png"
+                "features": [
+                    "Rich JavaFX desktop GUI with CSS custom styling and responsive navigation",
+                    "Hibernate ORM persistence layer with automatic schema migration and transaction management",
+                    "Complete patient medical record tracking, prescription logging, and appointment scheduling",
+                    "Role-based staff authentication for Doctors, Nurses, and Administrative staff"
+                ],
+                "github": "https://github.com/hilalinabil/Javafx",
+                "demo": "#",
+                "image": "assets/project7.png"
             },
             {
-                title: "Interactive Mermaid Diagram Viewer",
-                category: "Frontend",
-                description: "A technical documentation viewer featuring Mermaid.js rendering engine and dark-theme aesthetics.",
-                technologies: ["JavaScript (ES6+)", "Mermaid.js", "HTML5", "CSS3", "Intersection Observer API"],
-                features: [
-                    "Renders 7 UML diagrams (class, sequence, state, ER, etc.) with responsive fullscreen modal toggle",
-                    "Intersection Observer API for lazy-loading SVG rendering to improve initial page load speed",
-                    "Premium dark-themed user interface driven by custom CSS variables and transition effects",
-                    "Keyboard event listeners (Escape key) and click-outside listeners for accessibility"
+                "title": "Real-Time Chat App Backend",
+                "category": "Backend",
+                "description": "Scalable backend service enabling instant messaging, room subscriptions, online presence tracking, and message history persistence.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "Socket.IO",
+                    "MongoDB",
+                    "Mongoose",
+                    "Zod",
+                    "JWT"
                 ],
-                github: "https://github.com/hilalinabil/Diagrams_repo",
-                demo: "#",
-                image: "assets/project9.png"
+                "features": [
+                    "Bidirectional WebSocket communication using Socket.IO for zero-latency messaging",
+                    "Zod schema validation ensuring type-safe incoming payload parsing",
+                    "MongoDB persistent store for conversation history and user messaging indexes",
+                    "JWT socket authentication middleware securing connection handshakes"
+                ],
+                "github": "https://github.com/hilalinabil/chat_backend",
+                "demo": "#",
+                "image": "assets/project8.png"
             },
             {
-                title: "E-Commerce REST API Core",
-                category: "Backend",
-                description: "A modular Node.js/MongoDB backend service managing user authentication, product catalogs, shopping carts, and checkout orders.",
-                technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "bcryptjs"],
-                features: [
-                    "Modular architecture separating auth, product catalogs, shopping carts, and order placing",
-                    "Role-based authorization middleware restricting product adjustments and order status audits to Admins",
-                    "Dynamic shopping cart mechanics linking products using Mongoose population and references",
-                    "Automated checkout order processing compiling total values using JS reduce functions"
+                "title": "Interactive Mermaid Diagram Viewer",
+                "category": "Frontend",
+                "description": "Interactive web viewer rendering complex architectural diagrams, warehouse schemas, and flowcharts dynamically using Mermaid.js.",
+                "technologies": [
+                    "JavaScript (ES6+)",
+                    "Mermaid.js",
+                    "HTML5",
+                    "CSS3",
+                    "Intersection Observer"
                 ],
-                github: "https://github.com/hilalinabil/E-commerce",
-                demo: "#",
-                image: "assets/project10.png"
+                "features": [
+                    "Dynamic client-side rendering of Mermaid syntax into interactive SVG diagrams",
+                    "Zoom, pan, and search controls for complex system topology exploration",
+                    "Theme switching support (Dark / Light mode) with responsive layout scaling",
+                    "Zero-dependency vanilla JavaScript DOM manipulation engine"
+                ],
+                "github": "https://github.com/hilalinabil/Diagrams_repo",
+                "demo": "#",
+                "image": "assets/project9.png"
             },
             {
-                title: "React Task Manager",
-                category: "Frontend",
-                description: "An interactive, client-side task tracking dashboard with persistent state sync and analytics visualizations.",
-                technologies: ["React.js", "JavaScript", "HTML5", "CSS3", "localStorage API"],
-                features: [
-                    "Local storage synchronization using React hooks (useState, useEffect) for session persistence",
-                    "Statistics analytics tracking total, completed, and active count updates dynamically",
-                    "Inline text editing with keyboard events (Enter key to submit, Escape to close)",
-                    "Mobile-responsive grid adapting card structures from 3 columns to 1 seamlessly"
+                "title": "E-Commerce REST API Core",
+                "category": "Backend",
+                "description": "Full-featured Node.js REST API providing product catalog browsing, cart management, checkout processing, and user authorization.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "JWT",
+                    "bcryptjs"
                 ],
-                github: "https://github.com/hilalinabil/frontend_task_manager",
-                demo: "#",
-                image: "assets/project11.png"
+                "features": [
+                    "RESTful endpoints for Products, Categories, Shopping Carts, and Customer Orders",
+                    "Bcrypt password hashing and JWT token generation for customer accounts",
+                    "MongoDB aggregation pipelines for dynamic price filtering and category counts",
+                    "Sanitized input handling and standardized JSON response structures"
+                ],
+                "github": "https://github.com/hilalinabil/E-commerce",
+                "demo": "#",
+                "image": "assets/project10.png"
             },
             {
-                title: "Symfony Product Management App",
-                category: "Full Stack",
-                description: "A full-stack MVC application built using PHP 8.2 and Symfony 7 framework for inventory administration.",
-                technologies: ["PHP 8.2", "Symfony 7.2", "Doctrine ORM", "Twig", "MySQL", "Composer"],
-                features: [
-                    "Twig templates providing server-side HTML rendering linked to Symfony Form components",
-                    "RESTful attributes-based routing with built-in CSRF token security validation",
-                    "Doctrine migrations bundle tracking structural adjustments to the database tables",
-                    "Doctrine Entity repositories optimizing standard SQL search queries"
+                "title": "React Task Manager App",
+                "category": "Frontend",
+                "description": "A modern, responsive task management application built with React featuring state persistence, filtering, and productivity analytics.",
+                "technologies": [
+                    "React.js",
+                    "JavaScript (ES6+)",
+                    "CSS3",
+                    "HTML5",
+                    "localStorage API"
                 ],
-                github: "https://github.com/hilalinabil/Prodprjt",
-                demo: "#",
-                image: "assets/project12.png"
+                "features": [
+                    "React Hooks state architecture (useState, useEffect, useMemo) for optimal render cycles",
+                    "Automatic localStorage sync ensuring seamless offline data persistence",
+                    "Real-time task completion statistics and category breakdown visualizers",
+                    "Dark mode aesthetic with smooth drag/hover transition micro-interactions"
+                ],
+                "github": "https://github.com/hilalinabil/frontend_task_manager",
+                "demo": "#",
+                "image": "assets/project11.png"
             },
             {
-                title: "Spring Boot Task Manager",
-                category: "Backend",
-                description: "A multi-layered task management API using Spring Boot and JPA relational mappings.",
-                technologies: ["Java", "Spring Boot", "Spring Data JPA", "Hibernate", "Lombok", "Maven"],
-                features: [
-                    "Service layer abstraction isolating business rules from standard controller routers",
-                    "One-to-many database mappings with cascade deletion structures",
-                    "Immutable Java records representing clean DTOs (Data Transfer Objects) for decoupling API layer",
-                    "Automated LocalDateTime timestamp generation and UUID identification"
+                "title": "Symfony Product Management System",
+                "category": "Full Stack",
+                "description": "Enterprise PHP web application for product inventory management built with Symfony 7, Doctrine ORM, and Twig templating.",
+                "technologies": [
+                    "PHP 8.2",
+                    "Symfony 7",
+                    "Doctrine ORM",
+                    "Twig",
+                    "MySQL",
+                    "Composer"
                 ],
-                github: "https://github.com/hilalinabil/Spring_prjt",
-                demo: "#",
-                image: "assets/project13.png"
+                "features": [
+                    "Symfony 7 MVC framework implementation with clean route attribute mappings",
+                    "Doctrine ORM entity relations with database migration scripts",
+                    "Twig template views with server-side form validation and flash feedback messages",
+                    "CRUD operations for products, inventory stock levels, and supplier records"
+                ],
+                "github": "https://github.com/hilalinabil/Prodprjt",
+                "demo": "#",
+                "image": "assets/project12.png"
             },
             {
-                title: "Object-Oriented Banking System",
-                category: "Backend",
-                description: "A local C++ application implementing hierarchical account architectures and core bank transactions.",
-                technologies: ["C++", "Visual Studio", "OOP Principles"],
-                features: [
-                    "Hierarchical class structure utilizing inheritance and polymorphism for 3 account tiers",
-                    "Deposit, withdrawal, and balance modifications checking input validation conditions",
-                    "Centralized AccountHandler class managing CRUD behaviors and random account identification",
-                    "Special interest rate calculations applied dynamically to premium accounts"
+                "title": "Spring Boot Task Management API",
+                "category": "Backend",
+                "description": "Lightweight, high-performance REST API built with Spring Boot and Spring Data JPA for enterprise task tracking.",
+                "technologies": [
+                    "Java 17",
+                    "Spring Boot 3",
+                    "Spring Data JPA",
+                    "Hibernate",
+                    "H2 / MySQL",
+                    "Maven"
                 ],
-                github: "https://github.com/hilalinabil/OOP_BANK",
-                demo: "#",
-                image: "assets/project14.png"
+                "features": [
+                    "Spring Boot 3 microservice foundation with Spring Data JPA repository abstractions",
+                    "UUID entity identification ensuring distributed system compatibility",
+                    "RESTful endpoints supporting pagination, sorting, and status filtering",
+                    "Comprehensive exception handling with standardized ErrorDetails payloads"
+                ],
+                "github": "https://github.com/hilalinabil/Spring_prjt",
+                "demo": "#",
+                "image": "assets/project13.png"
             },
             {
-                title: "Node.js RESTful CRUD API",
-                category: "Backend",
-                description: "A simple, clean-code RESTful API demonstrating MVC architecture patterns with Express and MongoDB.",
-                technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "dotenv"],
-                features: [
-                    "MVC architecture pattern cleanly separating routing controllers and database schemas",
-                    "Insomnia verified REST endpoints supporting full user lifecycle operations",
-                    "CORS middleware configurations enabling smooth cross-origin client connections",
-                    "Mongoose models tracking registration times automatically"
+                "title": "Object-Oriented Banking System",
+                "category": "Backend",
+                "description": "C++ console application demonstrating core Object-Oriented Programming (OOP) concepts for banking transactions and account management.",
+                "technologies": [
+                    "C++",
+                    "Visual Studio",
+                    "OOP Principles",
+                    "File I/O"
                 ],
-                github: "https://github.com/hilalinabil/crud_api",
-                demo: "#",
-                image: "assets/project15.png"
+                "features": [
+                    "OOP design implementing Encapsulation, Inheritance, Polymorphism, and Abstraction",
+                    "Account management (Savings & Checking) with deposit, withdrawal, and transfer logic",
+                    "File-based persistence engine for customer profiles and transaction ledger",
+                    "Robust input validation preventing overflow errors and illegal transactions"
+                ],
+                "github": "https://github.com/hilalinabil/OOP_BANK",
+                "demo": "#",
+                "image": "assets/project14.png"
             },
-        
+            {
+                "title": "Node.js RESTful CRUD API",
+                "category": "Backend",
+                "description": "Clean Node.js & Express REST API starter implementing complete CRUD operations and MongoDB integration.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "JavaScript (ES6+)"
+                ],
+                "features": [
+                    "Express 5 router setup with modular controller architecture",
+                    "Mongoose schema definitions with strict type validation",
+                    "Environment variable configuration for secret and database string management",
+                    "Tested with Insomnia and Postman collection suites"
+                ],
+                "github": "https://github.com/hilalinabil/crud_api",
+                "demo": "#",
+                "image": "assets/project15.png"
+            }
         ],
-        experiences: [
+        "experiences": [
             {
-                position: "Prompt Engineer (Freelance)",
-                company: "Self-Employed / Remote",
-                duration: "Oct 2024 - Jan 2025",
-                description: "Designed, engineered, and evaluated high-fidelity prompt architectures and system instructions to elicit structured JSON payloads from Large Language Models (LLMs).",
-                achievements: [
+                "position": "Full Stack & DevOps Developer Intern",
+                "company": "Nour Focus",
+                "companyLink": "https://nourfocus.com/?lang=en",
+                "duration": "Jul 2026 - Aug 2026",
+                "description": "Architected and developed an enterprise Transport Management System (TMS) platform for logistics centralization, fleet tracking, driver assignments, and observability.",
+                "achievements": [
+                    "Developed modular monolith architecture (Spring Boot 3, Java 21) paired with decoupled authentication (JWT/RBAC) and notification microservices.",
+                    "Built responsive web interface (React, TypeScript, Material UI) integrating interactive Leaflet maps for real-time fleet & mission tracking.",
+                    "Orchestrated containerized infrastructure (Docker Compose, Nginx) and integrated full observability stack (Prometheus, Grafana, Spring Actuator)."
+                ]
+            },
+            {
+                "position": "Prompt Engineer (Freelance)",
+                "company": "Self-Employed / Remote",
+                "duration": "Oct 2024 - Jan 2025",
+                "description": "Designed, engineered, and evaluated high-fidelity prompt architectures and system instructions to elicit structured JSON payloads from Large Language Models (LLMs).",
+                "achievements": [
                     "Engineered highly structured, production-grade prompts using advanced methodologies (Few-Shot, Chain-of-Thought, and role-based constraints) to consistently yield high-value, deterministic LLM outputs.",
                     "Designed and validated complex JSON schema specifications for model inputs/outputs, establishing seamless parsing pipelines and minimizing runtime deserialization errors.",
                     "Conducted rigorous qualitative and quantitative evaluations of model responses, establishing benchmark parameters to significantly reduce hallucination rates and output latency.",
@@ -307,337 +920,764 @@ const portfolioData = {
                 ]
             },
             {
-                position: "Software Engineering Intern",
-                company: "Entreprise de Transport",
-                duration: "Jul 2025 - Sep 2025",
-                description: "Developed an intelligent desktop application for warehouse management and route optimization to reduce logistics costs.",
-                achievements: [
+                "position": "Software Engineering Intern",
+                "company": "Entreprise de Transport",
+                "duration": "Jul 2024 - Sep 2024",
+                "description": "Developed an intelligent desktop application for warehouse management and route optimization to reduce logistics costs.",
+                "achievements": [
                     "Designed and implemented a PyQt5 desktop dashboard supporting SQLite, MongoDB, MySQL, and PostgreSQL databases using the factory design pattern.",
                     "Integrated Q-Learning reinforcement learning algorithms for automated warehouse route optimization, reducing picker travel distance.",
                     "Implemented background worker threads using QThread to ensure a non-blocking, responsive GUI during intensive calculations."
                 ]
+            }
+        ],
+        "education": [
+            {
+                "degree": "Diplôme d'Ingénieur en Informatique et Génie Logiciel",
+                "university": "École Marocaine des Sciences de l'Ingénieur (EMSI), Casablanca",
+                "duration": "2024 - Present",
+                "coursework": [
+                    "Software Engineering",
+                    "Full-Stack Development",
+                    "Databases & ORM",
+                    "Clean Architecture",
+                    "Systems Design"
+                ]
             },
             {
-                position: "Engineering Intern",
-                company: "Office National de l'Électricité et de l'Eau Potable (ONEE)",
-                duration: "Jul 2023 - Sep 2023",
-                description: "Observed core industrial practices and contributed to database design for energy production analytics.",
-                achievements: [
-                    "Contributed to the design and implementation of a database system to track and analyze national average energy production metrics.",
-                    "Assisted in data collection, cleaning, and preprocessing to support strategic decision-making in the energy sector.",
-                    "Gained hands-on experience with industrial operations, workflow scheduling, and data analysis."
+                "degree": "Génie Systèmes Énergétiques",
+                "university": "École Nationale Supérieure d'Arts et Métiers (ENSAM), Rabat",
+                "duration": "2022 - 2024",
+                "coursework": [
+                    "Systems Engineering",
+                    "Mathematical Modeling",
+                    "Thermodynamics",
+                    "Numerical Analysis",
+                    "Control Systems"
+                ]
+            },
+            {
+                "degree": "Classes Préparatoires aux Grandes Écoles (CPGE) - PSI",
+                "university": "Lycée Mohammed V, Casablanca",
+                "duration": "2019 - 2022",
+                "coursework": [
+                    "Advanced Mathematics",
+                    "Physics & Chemistry",
+                    "Engineering Sciences",
+                    "Computer Science Foundations"
+                ]
+            },
+            {
+                "degree": "Baccalauréat en Sciences Mathématiques-A (Mention: Bien)",
+                "university": "Lycée JAFAAR EL FASSI EL FIHRI, Casablanca",
+                "duration": "2019",
+                "coursework": [
+                    "Advanced Mathematics",
+                    "Physics & Chemistry",
+                    "French & English"
                 ]
             }
         ],
-        education: [
+        "certifications": [
             {
-                degree: "Diplôme d'Ingénieur en Informatique et Génie Logiciel",
-                university: "École Marocaine des Sciences de l'Ingénieur (EMSI), Casablanca",
-                duration: "2024 - Present",
-                coursework: ["Software Engineering", "Full-Stack Development", "Databases & ORM", "Clean Architecture", "Systems Design"]
+                "title": "Python for Data Science, AI & Development",
+                "issuer": "IBM (Coursera)",
+                "date": "Dec 2023",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_python_ds_ibm"
             },
             {
-                degree: "Génie Systèmes Énergétiques",
-                university: "École Nationale Supérieure d'Arts et Métiers (ENSAM), Rabat",
-                duration: "2022 - 2024",
-                coursework: ["Systems Engineering", "Mathematical Modeling", "Thermodynamics", "Numerical Analysis", "Control Systems"]
+                "title": "Interactivity with JavaScript",
+                "issuer": "University of Michigan (Coursera)",
+                "date": "Jan 2025",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_js_interactivity_michigan"
             },
             {
-                degree: "Classes Préparatoires aux Grandes Écoles (CPGE) - PSI",
-                university: "Lycée Mohammed V, Casablanca",
-                duration: "2019 - 2022",
-                coursework: ["Advanced Mathematics", "Physics & Chemistry", "Engineering Sciences", "Computer Science Foundations"]
+                "title": "The Unix Workbench",
+                "issuer": "Johns Hopkins University (Coursera)",
+                "date": "Jan 2025",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_unix_workbench_jhu"
             },
             {
-                degree: "Baccalauréat en Sciences Mathématiques-A",
-                university: "Lycée JAFAAR EL FASSI EL FIHRI, Casablanca",
-                duration: "2019",
-                coursework: ["Advanced Mathematics", "Physics & Chemistry", "French & English"]
-            }
-        ],
-        certifications: [
-            {
-                title: "Python for Data Science, AI & Development",
-                issuer: "IBM (Coursera)",
-                date: "Dec 2023",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_python_ds_ibm"
+                "title": "Introduction à la programmation orientée objet (en C++)",
+                "issuer": "EPFL (Coursera)",
+                "date": "Jan 2025",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_cpp_oop_epfl"
             },
             {
-                title: "Interactivity with JavaScript",
-                issuer: "University of Michigan (Coursera)",
-                date: "Jan 2025",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_js_interactivity_michigan"
-            },
-            {
-                title: "The Unix Workbench",
-                issuer: "Johns Hopkins University (Coursera)",
-                date: "Jan 2025",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_unix_workbench_jhu"
-            },
-            {
-                title: "Introduction à la programmation orientée objet (en C++)",
-                issuer: "EPFL (Coursera)",
-                date: "Jan 2025",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_cpp_oop_epfl"
-            },
-            {
-                title: "Introduction to Big Data",
-                issuer: "University of California San Diego (Coursera)",
-                date: "Jun 2026",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_intro_big_data_ucsd"
+                "title": "Introduction to Big Data",
+                "issuer": "University of California San Diego (Coursera)",
+                "date": "Jun 2026",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_intro_big_data_ucsd"
             }
         ]
     },
-    fr: {
-        fullName: "Nabil Hilali",
-        title: "Ingénieur Logiciel",
-        email: "hilali.nabil.pro@gmail.com",
-        phone: "+212 649 348 337",
-        github: "https://github.com/hilalinabil",
-        linkedin: "https://linkedin.com/in/hilali-nabil-127639355",
-        location: "Casablanca, Maroc",
-        bio: "Ingénieur Logiciel spécialisé dans les architectures web full-stack, les systèmes backend d'entreprise sécurisés et la conception d'algorithmes intelligents. Expérimenté avec Java/Spring Boot, Node.js, PHP/Symfony et les solveurs d'optimisation Python/Q-Learning.",
-        stats: [
-            { value: "2", label: "Stages réalisés" },
-            { value: "16", label: "Projets finalisés" },
-            { value: "30+", label: "Outils maîtrisés" },
-            { value: "5", label: "Certifications obtenues" }
-        ],
-        skills: skillsData,
-        projects: [
+    "fr": {
+        "fullName": "Nabil Hilali",
+        "title": "Ingénieur Logiciel & Développeur Full Stack",
+        "email": "hilali.nabil.pro@gmail.com",
+        "phone": "+212 649 348 337",
+        "github": "https://github.com/hilalinabil",
+        "linkedin": "https://linkedin.com/in/hilali-nabil-127639355",
+        "location": "Casablanca, Maroc",
+        "bio": "Étudiant ingénieur en génie informatique spécialisé en génie logiciel, développement web full-stack, conteneurisation DevOps et ingénierie de prompt.",
+        "stats": [
             {
-                title: "Gestion de Réseau de Fibre Optique SIG",
-                category: "Full Stack",
-                description: "Une plateforme sécurisée de topologie géographique en temps réel avec contrôle d'accès basé sur les rôles et tableau de bord analytique pour la gestion des infrastructures télécom.",
-                technologies: ["Spring Boot 3", "MongoDB", "React.js", "Leaflet", "Tailwind CSS 4", "Docker"],
-                features: [
+                "label": "Années d'Expérience",
+                "value": "2+"
+            },
+            {
+                "label": "Projets Réalisés",
+                "value": "18+"
+            },
+            {
+                "label": "Certifications",
+                "value": "5"
+            },
+            {
+                "label": "Technologies Clés",
+                "value": "15+"
+            }
+        ],
+        "skills": [
+            {
+                "name": "Prometheus & Grafana Telemetry",
+                "category": "Observability",
+                "level": 90,
+                "icon": "activity"
+            },
+            {
+                "name": "Node Exporter & System Metrics",
+                "category": "Observability",
+                "level": 85,
+                "icon": "cpu"
+            },
+            {
+                "name": "Spring Boot Actuator & Health Probes",
+                "category": "Observability",
+                "level": 88,
+                "icon": "shield-check"
+            },
+            {
+                "name": "Docker & Docker Compose",
+                "category": "DevOps",
+                "level": 90,
+                "icon": "box"
+            },
+            {
+                "name": "Nginx Reverse Proxy",
+                "category": "DevOps",
+                "level": 82,
+                "icon": "shuffle"
+            },
+            {
+                "name": "Unix & Bash Shell Scripting",
+                "category": "DevOps",
+                "level": 85,
+                "icon": "terminal"
+            },
+            {
+                "name": "Spring Security & JWT Stateless Auth",
+                "category": "Security",
+                "level": 90,
+                "icon": "lock"
+            },
+            {
+                "name": "Role-Based Access Control (RBAC)",
+                "category": "Security",
+                "level": 92,
+                "icon": "shield"
+            },
+            {
+                "name": "Helmet & OWASP Security Hardening",
+                "category": "Security",
+                "level": 85,
+                "icon": "key"
+            },
+            {
+                "name": "express-validator & Zod Schemas",
+                "category": "Security",
+                "level": 88,
+                "icon": "check-circle"
+            },
+            {
+                "name": "Clean Architecture (4-Tier)",
+                "category": "Architecture",
+                "level": 90,
+                "icon": "layers"
+            },
+            {
+                "name": "Hexagonal Architecture (Ports & Adapters)",
+                "category": "Architecture",
+                "level": 88,
+                "icon": "cpu"
+            },
+            {
+                "name": "Domain-Driven Design (DDD)",
+                "category": "Architecture",
+                "level": 85,
+                "icon": "git-branch"
+            },
+            {
+                "name": "Modular Monolith & Microservices",
+                "category": "Architecture",
+                "level": 88,
+                "icon": "boxes"
+            },
+            {
+                "name": "Java 21 & Spring Boot 3",
+                "category": "Backend",
+                "level": 92,
+                "icon": "server"
+            },
+            {
+                "name": "Node.js & Express.js (Layered API)",
+                "category": "Backend",
+                "level": 88,
+                "icon": "cpu"
+            },
+            {
+                "name": "Python 3 & FastAPI",
+                "category": "Backend",
+                "level": 84,
+                "icon": "terminal"
+            },
+            {
+                "name": "PHP 8.2 & Symfony 7",
+                "category": "Backend",
+                "level": 80,
+                "icon": "globe"
+            },
+            {
+                "name": "C++ (OOP & System Programming)",
+                "category": "Backend",
+                "level": 82,
+                "icon": "code"
+            },
+            {
+                "name": "Socket.IO & WebSockets",
+                "category": "Backend",
+                "level": 85,
+                "icon": "radio"
+            },
+            {
+                "name": "Q-Learning Reinforcement Learning",
+                "category": "AI",
+                "level": 85,
+                "icon": "brain"
+            },
+            {
+                "name": "OpenAI GPT-4o-mini API Integration",
+                "category": "AI",
+                "level": 88,
+                "icon": "sparkles"
+            },
+            {
+                "name": "AI Vector Skill Matching",
+                "category": "AI",
+                "level": 82,
+                "icon": "zap"
+            },
+            {
+                "name": "Prompt Engineering & Architecture",
+                "category": "AI",
+                "level": 92,
+                "icon": "message-square"
+            },
+            {
+                "name": "React.js & TypeScript",
+                "category": "Frontend",
+                "level": 88,
+                "icon": "code-2"
+            },
+            {
+                "name": "Leaflet GIS & OpenStreetMap",
+                "category": "Frontend",
+                "level": 86,
+                "icon": "map-pin"
+            },
+            {
+                "name": "Material UI & Tailwind CSS 4",
+                "category": "Frontend",
+                "level": 88,
+                "icon": "palette"
+            },
+            {
+                "name": "HTML5, CSS3 & Glassmorphism UI",
+                "category": "Frontend",
+                "level": 92,
+                "icon": "layers"
+            },
+            {
+                "name": "PyQt5 (Desktop GUI Development)",
+                "category": "Frontend",
+                "level": 82,
+                "icon": "monitor"
+            },
+            {
+                "name": "MySQL 8 & PostgreSQL",
+                "category": "Database",
+                "level": 86,
+                "icon": "database"
+            },
+            {
+                "name": "MongoDB & Mongoose (NoSQL)",
+                "category": "Database",
+                "level": 88,
+                "icon": "database"
+            },
+            {
+                "name": "Hibernate ORM & Spring Data JPA",
+                "category": "Database",
+                "level": 90,
+                "icon": "layers"
+            },
+            {
+                "name": "Git, GitHub & CI/CD Pipelines",
+                "category": "Tools",
+                "level": 92,
+                "icon": "git-branch"
+            },
+            {
+                "name": "Maven / Composer / npm",
+                "category": "Tools",
+                "level": 85,
+                "icon": "package"
+            },
+            {
+                "name": "Insomnia / Postman API Testing",
+                "category": "Tools",
+                "level": 88,
+                "icon": "check-circle"
+            }
+        ],
+        "projects": [
+            {
+                "title": "Système de Gestion du Transport d'Entreprise (TMS)",
+                "category": "Full Stack",
+                "description": "Plateforme d'entreprise pour la gestion du transport et de la logistique avec architecture Spring Boot 3, Java 21, React, TypeScript, suivi temps réel et observabilité complète.",
+                "technologies": [
+                    "Java 21",
+                    "Spring Boot 3",
+                    "React.js",
+                    "TypeScript",
+                    "Docker Compose",
+                    "Prometheus",
+                    "Grafana",
+                    "Leaflet",
+                    "MySQL",
+                    "JWT"
+                ],
+                "features": [
+                    "Architecture monolithique modulaire (Spring Boot 3 / Java 21) avec microservices autonomes d'authentification et notification",
+                    "Carte interactive de suivi des véhicules et missions en temps réel avec Leaflet et UI TypeScript",
+                    "Sécurité d'entreprise RBAC avec jetons JWT et accès granulaire par rôles",
+                    "Déploiement conteneurisé complet avec Docker Compose, Nginx, Prometheus et Grafana"
+                ],
+                "github": "https://github.com/hilalinabil/TransportMangingSystem-TMS-",
+                "demo": "#",
+                "image": "assets/project16.png"
+            },
+            {
+                "title": "Système de Gestion de Tâches Sécurisé & Observabilité DevOps",
+                "category": "Full Stack",
+                "description": "Système de gestion de tâches conteneurisé avec architecture en couches, sécurité JWT/Helmet, isolation Docker et observabilité Prometheus.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MySQL 8",
+                    "Docker",
+                    "Nginx",
+                    "Prometheus",
+                    "Node Exporter",
+                    "JWT",
+                    "Helmet"
+                ],
+                "features": [
+                    "Architecture Node.js / Express en couches avec persistance MySQL 8 et validation de schéma",
+                    "Sécurité applicative renforcée via Helmet, bcryptjs, express-validator et authentification JWT",
+                    "Configuration Docker Compose de production avec reverse proxy Nginx et tests de santé",
+                    "Observabilité Prometheus & Node Exporter pour le suivi des métriques d'infrastructure"
+                ],
+                "github": "https://github.com/hilalinabil/devops-task-manager",
+                "demo": "#",
+                "image": "assets/project17.png"
+            },
+            {
+                "title": "Gestion de Réseau de Fibre Optique SIG",
+                "category": "Full Stack",
+                "description": "Une plateforme sécurisée de topologie géographique en temps réel avec contrôle d'accès basé sur les rôles et tableau de bord analytique pour la gestion des infrastructures télécom.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "MongoDB",
+                    "React.js",
+                    "Leaflet",
+                    "Tailwind CSS 4",
+                    "Docker"
+                ],
+                "features": [
                     "Cartographie SIG utilisant Leaflet et OpenStreetMap avec des nœuds lumineux SVG en temps réel",
                     "Couche de sécurité RBAC à base d'états avec Spring Security et JSON Web Tokens (JWT)",
                     "Tableau de bord d'analyse réseau en temps réel utilisant Recharts pour le suivi de l'utilisation et de la capacité",
                     "Journal d'audit administratif persistant pour le suivi des activités de terrain et des coupures de fibre"
                 ],
-                github: "https://github.com/hilalinabil/telecom_application",
-                demo: "#",
-                image: "assets/project1.png"
+                "github": "https://github.com/hilalinabil/telecom_application",
+                "demo": "#",
+                "image": "assets/project1.png"
             },
             {
-                title: "Cœur E-Commerce en Architecture Propre",
-                category: "Backend",
-                description: "Un cœur de plateforme e-commerce hautement découplé et évolutif basé sur le DDD et l'architecture hexagonale.",
-                technologies: ["Java", "Spring Boot 3", "Spring Security", "Spring Data JPA", "MySQL", "Hibernate"],
-                features: [
-                    "Conception guidée par le domaine (DDD) avec 10 entités de domaine Java pures découplées des frameworks",
-                    "Adaptateur de base de données interchangeable permettant de basculer entre MySQL et H2 sans friction",
-                    "Chaînes de filtres JWT doublement segmentées séparant les routes API Admin et Client",
-                    "Pipelines de notifications par e-mail asynchrones non bloquants basés sur des pools d'exécution Spring"
+                "title": "Cœur E-Commerce Clean Architecture",
+                "category": "Backend",
+                "description": "Une API REST backend d'entreprise pour une plateforme e-commerce conçue selon les principes de Clean Architecture et DDD.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "Java 17",
+                    "Spring Security",
+                    "JWT",
+                    "Spring Data JPA",
+                    "MySQL",
+                    "H2",
+                    "Maven"
                 ],
-                github: "https://github.com/hilalinabil/realPrjt_backend",
-                demo: "#",
-                image: "assets/project2.png"
+                "features": [
+                    "Clean Architecture à 4 couches indépendantes (Domaine, Cas d'utilisation, Infrastructure, Présentation)",
+                    "Authentification et autorisation JWT avec contrôle d'accès granulaire basé sur les rôles",
+                    "Gestion de machine à états pour les commandes avec requêtes de catalogue dynamiques",
+                    "Support de double profil de persistance pour les tests H2 et la production MySQL"
+                ],
+                "github": "https://github.com/hilalinabil/realPrjt_backend",
+                "demo": "#",
+                "image": "assets/project2.png"
             },
             {
-                title: "Plateforme de Freelance Assistée par IA",
-                category: "Full Stack",
-                description: "Une plateforme de mise en relation de freelances avec interface glassmorphic et service d'alignement de compétences par IA.",
-                technologies: ["Spring Boot 3", "Spring Security", "MySQL", "FastAPI", "Python", "Thymeleaf", "Bootstrap 5"],
-                features: [
-                    "Microservice Python FastAPI pour l'alignement sémantique des compétences avec repli Java (indice de Jaccard)",
-                    "Interface sombre glassmorphic haut de gamme conçue avec des templates Thymeleaf",
-                    "Chaînes de filtres de sécurité doubles isolant les workflows utilisateurs des panneaux d'administration",
-                    "Initialisation automatique de la base de données avec 24 compétences clés et 8 catégories au démarrage"
+                "title": "Plateforme Freelance Propulsée par l'IA",
+                "category": "Full Stack",
+                "description": "Une plateforme moderne de mise en relation de freelances et clients intégrant un algorithme de matching IA et une interface glassmorphic.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "FastAPI",
+                    "Python",
+                    "MySQL",
+                    "Bootstrap 5",
+                    "Thymeleaf",
+                    "JavaScript"
                 ],
-                github: "https://github.com/hilalinabil/freelance_Plat",
-                demo: "#",
-                image: "assets/project3.png"
+                "features": [
+                    "Architecture backend polyglotte combinant la logique métier Spring Boot et le service IA FastAPI",
+                    "Moteur de recommandation IA évaluant la similarité vectorielle des compétences",
+                    "Interface web responsive en style Glassmorphism avec Thymeleaf et Bootstrap 5",
+                    "Tableaux de bord dédiés pour les publications de projets et la soumission de propositions"
+                ],
+                "github": "https://github.com/hilalinabil/freelance_Plat",
+                "demo": "#",
+                "image": "assets/project3.png"
             },
             {
-                title: "Moteur de Facturation Hexagonal",
-                category: "Backend",
-                description: "Un moteur de facturation d'entreprise modulaire en architecture propre garantissant des frontières de domaine strictes et des transactions sécurisées.",
-                technologies: ["Spring Boot 3", "Spring Security", "Spring Data JPA", "H2 Database", "Hibernate", "Lombok"],
-                features: [
-                    "Architecture hexagonale (Ports et Adaptateurs) isolant entièrement le domaine des frameworks",
-                    "Calcul de facturation haute précision via BigDecimal pour éliminer les erreurs d'arrondi sur les flottants",
-                    "Authentification JWT sans état avec rôles personnalisés (ROLE_ADMIN vs ROLE_USER)",
-                    "Endpoints CRUD et PATCH exposés pour le suivi des états du cycle de vie des factures"
+                "title": "Moteur de Facturation à Architecture Hexagonale",
+                "category": "Backend",
+                "description": "Moteur de facturation axé sur le domaine conçu avec l'Architecture Hexagonale (Ports et Adaptateurs) pour les opérations financières.",
+                "technologies": [
+                    "Spring Boot 3",
+                    "Java 17",
+                    "Spring Data JPA",
+                    "H2 Database",
+                    "REST API",
+                    "Maven"
                 ],
-                github: "https://github.com/hilalinabil/invoice_management",
-                demo: "#",
-                image: "assets/project4.png"
+                "features": [
+                    "Architecture Hexagonale isolant le domaine des frameworks externes via Ports & Adaptateurs",
+                    "Moteurs automatisés de génération de factures PDF et de calcul de taxes",
+                    "API RESTful complète pour le cycle de vie des factures (Brouillon, Envoyée, Payée, En retard)",
+                    "Couverture de tests unitaires et d'intégration pour les règles métier"
+                ],
+                "github": "https://github.com/hilalinabil/invoice_management",
+                "demo": "#",
+                "image": "assets/project4.png"
             },
             {
-                title: "API de Gestion de Tâches par IA",
-                category: "Backend",
-                description: "Une API REST de gestion de tâches intégrée avec OpenAI GPT-4o-mini pour l'analyse intelligente des priorités et l'aide à la planification.",
-                technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "OpenAI API", "JWT", "bcrypt"],
-                features: [
-                    "Intégration d'OpenAI GPT-4o-mini pour des conseils de productivité et des recommandations personnalisées",
-                    "Assistant de chat IA contextuel avec invites de rôle pour l'aide à l'organisation des tâches",
-                    "Authentification par jeton porteur JWT sécurisée (expiration 7 jours) et hachage bcrypt (10 passes)",
-                    "Gestion complète des tâches (CRUD) avec isolation des données utilisateur et filtrage par statut/priorité"
+                "title": "API de Gestion de Tâches Améliorée par l'IA",
+                "category": "Backend",
+                "description": "API RESTful intégrant OpenAI GPT-4o-mini pour la catégorisation automatique, l'estimation de priorité et la décomposition intelligente de tâches.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "OpenAI API",
+                    "JWT",
+                    "ES6 Modules"
                 ],
-                github: "https://github.com/hilalinabil/task_manager_AI",
-                demo: "#",
-                image: "assets/project5.png"
+                "features": [
+                    "Intégration d'OpenAI GPT-4o-mini pour le résumé intelligent et le tagging automatique",
+                    "Sessions utilisateur authentifiées par JWT avec chiffrement des mots de passe bcrypt",
+                    "Modèles Mongoose MongoDB avec validation et optimisation des index",
+                    "Pattern modulaire contrôleur-service-dépôt avec gestion globale des erreurs"
+                ],
+                "github": "https://github.com/hilalinabil/task_manager_AI",
+                "demo": "#",
+                "image": "assets/project5.png"
             },
             {
-                title: "Optimisateur Intelligent de Trajets d'Entrepôt",
-                category: "Full Stack",
-                description: "Un système de gestion d'entrepôt industriel avec interface PyQt5 et optimisation des chemins par Q-learning.",
-                technologies: ["Python 3", "PyQt5", "Q-Learning", "SQLite", "MongoDB", "Pandas"],
-                features: [
-                    "Algorithme d'apprentissage par renforcement Q-Learning pour optimiser les trajets et minimiser les distances",
-                    "Fils d'exécution en arrière-plan (QThread) pour garantir un rendu fluide et non bloquant de l'interface",
-                    "Support multi-bases de données (SQLite, MongoDB, MySQL, PostgreSQL) via le pattern Factory",
-                    "Pipeline d'import/export Excel pour le traitement par lots des expéditions, produits et historiques"
+                "title": "API REST de Gestion de Tâches avec JWT",
+                "category": "Backend",
+                "description": "API backend robuste sous Node.js, Express et MongoDB avec authentification sécurisée par jetons JWT et opérations CRUD.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "JWT",
+                    "bcryptjs",
+                    "CORS",
+                    "dotenv"
                 ],
-                github: "https://github.com/hilalinabil/stage",
-                demo: "#",
-                image: "assets/project6.png"
+                "features": [
+                    "Workflows d'inscription et de connexion sécurisés avec jetons JWT et hachage bcrypt",
+                    "Modèles de schéma Mongoose MongoDB avec dissociation des tâches par utilisateur",
+                    "Endpoints RESTful protégés via middlewares d'authentification personnalisés",
+                    "Suite de tests complète sous Postman/Insomnia pour validation"
+                ],
+                "github": "https://github.com/hilalinabil/task_manager_backend",
+                "demo": "#",
+                "image": "assets/project18.png"
             },
             {
-                title: "Application de Gestion Hospitalière",
-                category: "Full Stack",
-                description: "Une application de bureau pour les dossiers médicaux utilisant JavaFX et Hibernate ORM pour le mapping relationnel.",
-                technologies: ["Java", "JavaFX", "Hibernate ORM", "JPA", "MySQL", "Lombok"],
-                features: [
-                    "Modèle de domaine complexe avec 6 entités JPA établissant des relations bidirectionnelles et des opérations en cascade",
-                    "Mise en correspondance des traitements avec stratégie d'extraction EAGER et contraintes d'unicité",
-                    "Interfaces de couche de service modulaires avec gestion des exceptions personnalisées et validation de données",
-                    "Intégration des annotations Lombok pour éliminer le code standard et alléger la base de code"
+                "title": "Optimiseur de Trajets d'Entrepôt Intelligent (Q-Learning)",
+                "category": "Full Stack",
+                "description": "Application de bureau de gestion d'entrepôt intégrant l'apprentissage par renforcement Q-Learning pour calculer des itinéraires d'extraction optimaux.",
+                "technologies": [
+                    "Python 3",
+                    "PyQt5",
+                    "Q-Learning AI",
+                    "SQLite",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "Pandas"
                 ],
-                github: "https://github.com/hilalinabil/Javafx",
-                demo: "#",
-                image: "assets/project7.png"
+                "features": [
+                    "Agent Q-Learning calculant les chemins les plus courts dans une grille d'entrepôt complexe",
+                    "Application de bureau PyQt5 supportant des connexions multi-bases de données via le pattern Factory",
+                    "Exécution en arrière-plan avec QThread pour éviter tout blocage de l'interface",
+                    "Pipeline d'analyse et d'exportation avec Pandas et génération de fichiers Excel"
+                ],
+                "github": "https://github.com/hilalinabil/stage",
+                "demo": "#",
+                "image": "assets/project6.png"
             },
             {
-                title: "Backend d'Application de Chat Temps Réel",
-                category: "Backend",
-                description: "Un backend de messagerie par WebSockets prenant en charge la diffusion bidirectionnelle des messages et les salons.",
-                technologies: ["Node.js", "Express.js", "Socket.IO", "MongoDB", "Mongoose", "JWT", "Zod"],
-                features: [
-                    "Intégration de Socket.IO pour des transmissions de messages bidirectionnelles en moins d'une milliseconde",
-                    "Validation et désinfection des entrées de données à l'aide de schémas Zod pour sécuriser les API",
-                    "Endpoints d'API REST sécurisés avec validation de jeton JWT et limite d'expiration d'une heure",
-                    "Couche de service abstraite avec des intégrations prévues pour le stockage S3 et les notifications Firebase"
+                "title": "Application de Bureau de Gestion Hospitalière",
+                "category": "Full Stack",
+                "description": "Système de gestion de bureau pour établissements de santé couvrant le suivi des patients, la prise de rendez-vous et la planification des médecins.",
+                "technologies": [
+                    "Java",
+                    "JavaFX",
+                    "Hibernate ORM",
+                    "JPA",
+                    "MySQL",
+                    "Maven",
+                    "Lombok"
                 ],
-                github: "https://github.com/hilalinabil/chat_backend",
-                demo: "#",
-                image: "assets/project8.png"
+                "features": [
+                    "Interface graphique JavaFX moderne avec styles personnalisés et navigation fluide",
+                    "Couche de persistance Hibernate ORM avec migration automatique et gestion des transactions",
+                    "Suivi complet des dossiers médicaux, ordonnances et rendez-vous des patients",
+                    "Authentification basée sur les rôles pour Médecins, Infirmiers et Administrateurs"
+                ],
+                "github": "https://github.com/hilalinabil/Javafx",
+                "demo": "#",
+                "image": "assets/project7.png"
             },
             {
-                title: "Visualiseur Interactif de Diagrammes Mermaid",
-                category: "Frontend",
-                description: "Un visualiseur de documentation technique intégrant le moteur Mermaid.js dans une interface sombre soignée.",
-                technologies: ["JavaScript (ES6+)", "Mermaid.js", "HTML5", "CSS3", "Intersection Observer API"],
-                features: [
-                    "Renders 7 UML diagrams (class, sequence, state, ER, etc.) with responsive fullscreen modal toggle",
-                    "API Intersection Observer pour le lazy-loading du rendu SVG afin d'accélérer le chargement initial",
-                    "Interface utilisateur sombre premium animée par des variables CSS personnalisées et des transitions fluides",
-                    "Écouteurs d'événements clavier (touche Échap) et clics extérieurs pour une accessibilité optimale"
+                "title": "Backend d'Application de Chat Temps Réel",
+                "category": "Backend",
+                "description": "Service backend évolutif permettant la messagerie instantanée, la souscription aux salons, le suivi de présence et l'historique des messages.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "Socket.IO",
+                    "MongoDB",
+                    "Mongoose",
+                    "Zod",
+                    "JWT"
                 ],
-                github: "https://github.com/hilalinabil/Diagrams_repo",
-                demo: "#",
-                image: "assets/project9.png"
+                "features": [
+                    "Communication WebSocket bidirectionnelle avec Socket.IO pour une latence zéro",
+                    "Validation de schéma Zod garantissant l'intégrité des types de données entrantes",
+                    "Stockage persistant MongoDB pour l'historique des conversations et les index",
+                    "Middleware d'authentification JWT sécurisant la poignée de main des sockets"
+                ],
+                "github": "https://github.com/hilalinabil/chat_backend",
+                "demo": "#",
+                "image": "assets/project8.png"
             },
             {
-                title: "API REST Core pour E-Commerce",
-                category: "Backend",
-                description: "Un service backend modulaire Node.js/MongoDB backend service gérant l'authentification, le catalogue de produits, le panier d'achat et les commandes.",
-                technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "bcryptjs"],
-                features: [
-                    "Architecture modulaire séparant l'authentification, le catalogue, le panier et la passation de commandes",
-                    "Middleware d'autorisation basé sur les rôles limitant la modification de produits et l'audit des commandes aux admins",
-                    "Mécanique de panier d'achat dynamique reliant les produits via la population et les références Mongoose",
-                    "Traitement automatisé des commandes de paiement compilant les valeurs totales avec la fonction reduce() de JS"
+                "title": "Visualiseur Interactif de Diagrammes Mermaid",
+                "category": "Frontend",
+                "description": "Visualiseur web interactif affichant dynamiquement des diagrammes d'architecture complexes, des schémas d'entrepôt et des flux de travail via Mermaid.js.",
+                "technologies": [
+                    "JavaScript (ES6+)",
+                    "Mermaid.js",
+                    "HTML5",
+                    "CSS3",
+                    "Intersection Observer"
                 ],
-                github: "https://github.com/hilalinabil/E-commerce",
-                demo: "#",
-                image: "assets/project10.png"
+                "features": [
+                    "Rendu dynamique côté client de la syntaxe Mermaid en diagrammes SVG interactifs",
+                    "Contrôles de zoom, de déplacement et de recherche pour l'exploration topologique",
+                    "Support du changement de thème (Mode Sombre / Clair) avec redimensionnement adaptatif",
+                    "Moteur de manipulation DOM sans dépendance externe en JavaScript pur"
+                ],
+                "github": "https://github.com/hilalinabil/Diagrams_repo",
+                "demo": "#",
+                "image": "assets/project9.png"
             },
             {
-                title: "Gestionnaire de Tâches React",
-                category: "Frontend",
-                description: "Un tableau de bord interactif de suivi de tâches côté client avec persistance de l'état local et graphiques d'analyse.",
-                technologies: ["React.js", "JavaScript", "HTML5", "CSS3", "localStorage API"],
-                features: [
-                    "Synchronisation avec le stockage local (localStorage) via les hooks React pour persister les sessions",
-                    "Analyse des statistiques avec suivi dynamique des tâches totales, complétées et actives",
-                    "Édition de texte en ligne avec gestion des événements clavier (Entrée pour valider, Échap pour annuler)",
-                    "Grille adaptative mobile ajustant l'affichage des cartes de 3 colonnes à 1 colonne de manière fluide"
+                "title": "Cœur d'API REST E-Commerce",
+                "category": "Backend",
+                "description": "API REST Node.js complète assurant la navigation dans le catalogue, la gestion du panier, le processus de commande et l'autorisation utilisateur.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "JWT",
+                    "bcryptjs"
                 ],
-                github: "https://github.com/hilalinabil/frontend_task_manager",
-                demo: "#",
-                image: "assets/project11.png"
+                "features": [
+                    "Endpoints RESTful pour Produits, Catégories, Paniers et Commandes Clients",
+                    "Hachage de mot de passe Bcrypt et génération de jetons JWT pour les comptes clients",
+                    "Pipelines d'agrégation MongoDB pour le filtrage dynamique des prix et catégories",
+                    "Validation stricte des entrées et réponses JSON standardisées"
+                ],
+                "github": "https://github.com/hilalinabil/E-commerce",
+                "demo": "#",
+                "image": "assets/project10.png"
             },
             {
-                title: "Application de Gestion de Produits Symfony",
-                category: "Full Stack",
-                description: "Une application MVC full-stack construite avec PHP 8.2 et Symfony 7 pour la gestion d'inventaire.",
-                technologies: ["PHP 8.2", "Symfony 7.2", "Doctrine ORM", "Twig", "MySQL", "Composer"],
-                features: [
-                    "Templates Twig fournissant un rendu HTML côté serveur lié aux composants Symfony Form",
-                    "Routage RESTful basé sur les attributs avec validation de sécurité par jeton CSRF intégrée",
-                    "Doctrine migrations bundle pour suivre les ajustements structurels des tables de la base de données",
-                    "Repositories d'entités Doctrine optimisant les requêtes de recherche SQL standards"
+                "title": "Application Gestionnaire de Tâches React",
+                "category": "Frontend",
+                "description": "Une application moderne de gestion de tâches construite avec React, offrant la persistance des données, le filtrage et des statistiques de productivité.",
+                "technologies": [
+                    "React.js",
+                    "JavaScript (ES6+)",
+                    "CSS3",
+                    "HTML5",
+                    "localStorage API"
                 ],
-                github: "https://github.com/hilalinabil/Prodprjt",
-                demo: "#",
-                image: "assets/project12.png"
+                "features": [
+                    "Architecture d'état basée sur les Hooks React (useState, useEffect, useMemo) pour un rendu optimal",
+                    "Synchronisation automatique localStorage assurant la conservation des données hors ligne",
+                    "Statistiques de complétion en temps réel et visualisateurs par catégorie",
+                    "Esthétique sombre avec animations fluides et micro-interactions"
+                ],
+                "github": "https://github.com/hilalinabil/frontend_task_manager",
+                "demo": "#",
+                "image": "assets/project11.png"
             },
             {
-                title: "Gestionnaire de Tâches Spring Boot",
-                category: "Backend",
-                description: "Une API de gestion de tâches multi-couches utilisant Spring Boot et les mappings relationnels JPA.",
-                technologies: ["Java", "Spring Boot", "Spring Data JPA", "Hibernate", "Lombok", "Maven"],
-                features: [
-                    "Abstraction de la couche de service isolant les règles métier des contrôleurs d'API",
-                    "Mappings de base de données Un-à-Plusieurs avec des structures de suppression en cascade",
-                    "Records Java immuables représentant des DTO propres pour découpler la couche API",
-                    "Génération automatique d'horodatages LocalDateTime et identification par UUID"
+                "title": "Système de Gestion de Produits Symfony",
+                "category": "Full Stack",
+                "description": "Application web PHP d'entreprise pour la gestion de stock de produits développée avec Symfony 7, Doctrine ORM et Twig.",
+                "technologies": [
+                    "PHP 8.2",
+                    "Symfony 7",
+                    "Doctrine ORM",
+                    "Twig",
+                    "MySQL",
+                    "Composer"
                 ],
-                github: "https://github.com/hilalinabil/Spring_prjt",
-                demo: "#",
-                image: "assets/project13.png"
+                "features": [
+                    "Mise en œuvre du pattern MVC avec Symfony 7 et attributs de routage explicites",
+                    "Relations d'entités Doctrine ORM avec scripts de migration de base de données",
+                    "Vues Twig avec validation de formulaire côté serveur et messages flash",
+                    "Opérations CRUD pour les produits, niveaux de stock et fournisseurs"
+                ],
+                "github": "https://github.com/hilalinabil/Prodprjt",
+                "demo": "#",
+                "image": "assets/project12.png"
             },
             {
-                title: "Système Bancaire Orienté Objet",
-                category: "Backend",
-                description: "Une application C++ locale implémentant une architecture de comptes hiérarchique et les transactions bancaires de base.",
-                technologies: ["C++", "Visual Studio", "OOP Principles"],
-                features: [
-                    "Structure de classes hiérarchique avec héritage et polymorphisme pour 3 niveaux de comptes",
-                    "Opérations de dépôt, retrait et modification de solde avec vérification des entrées",
-                    "Classe AccountHandler centralisée gérant le cycle de vie des comptes et la génération d'identifiants",
-                    "Calculs de taux d'intérêt spéciaux appliqués dynamiquement aux comptes premium"
+                "title": "API de Gestion de Tâches Spring Boot",
+                "category": "Backend",
+                "description": "API REST légère et très performante développée avec Spring Boot et Spring Data JPA pour le suivi de tâches.",
+                "technologies": [
+                    "Java 17",
+                    "Spring Boot 3",
+                    "Spring Data JPA",
+                    "Hibernate",
+                    "H2 / MySQL",
+                    "Maven"
                 ],
-               github: "https://github.com/hilalinabil/OOP_BANK",
-                demo: "#",
-                image: "assets/project14.png"
+                "features": [
+                    "Fondation microservice Spring Boot 3 avec abstractions de dépôts Spring Data JPA",
+                    "Identifiants d'entités UUID garantissant la compatibilité avec les systèmes distribués",
+                    "Endpoints RESTful supportant la pagination, le tri et le filtrage par statut",
+                    "Gestion complète des exceptions avec réponses d'erreur ErrorDetails"
+                ],
+                "github": "https://github.com/hilalinabil/Spring_prjt",
+                "demo": "#",
+                "image": "assets/project13.png"
             },
             {
-                title: "API CRUD RESTful Node.js",
-                category: "Backend",
-                description: "Une API RESTful simple démontrant les patterns MVC avec Express and MongoDB.",
-                technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "dotenv"],
-                features: [
-                    "Pattern d'architecture MVC séparant clairement les contrôleurs et les schémas de base de données",
-                    "Points d'accès REST vérifiés avec Insomnia prenant en charge le cycle de vie complet des utilisateurs",
-                    "Configuration du middleware CORS pour permettre des connexions client multi-origines fluides",
-                    "Modèles Mongoose enregistrant automatiquement l'heure d'inscription"
+                "title": "Système Bancaire Orienté Objet",
+                "category": "Backend",
+                "description": "Application console C++ illustrant les concepts fondamentaux de la Programmation Orientée Objet (POO) pour les opérations bancaires.",
+                "technologies": [
+                    "C++",
+                    "Visual Studio",
+                    "Principes POO",
+                    "E/S Fichiers"
                 ],
-                github: "https://github.com/hilalinabil/crud_api",
-                demo: "#",
-                image: "assets/project15.png"
+                "features": [
+                    "Conception POO appliquant Encapsulation, Héritage, Polymorphisme et Abstraction",
+                    "Gestion des comptes (Épargne & Courant) avec logique de dépôt, retrait et virement",
+                    "Moteur de persistance basé sur fichiers pour les profils clients et journaux",
+                    "Validation stricte des entrées évitant les erreurs de dépassement et transactions illégales"
+                ],
+                "github": "https://github.com/hilalinabil/OOP_BANK",
+                "demo": "#",
+                "image": "assets/project14.png"
+            },
+            {
+                "title": "API RESTful CRUD Node.js",
+                "category": "Backend",
+                "description": "Structure de départ propre pour API REST Node.js & Express réalisant les opérations CRUD complètes avec intégration MongoDB.",
+                "technologies": [
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Mongoose",
+                    "JavaScript (ES6+)"
+                ],
+                "features": [
+                    "Configuration Express 5 avec architecture modulaire par contrôleurs",
+                    "Définition de schémas Mongoose avec validation stricte de types",
+                    "Configuration des variables d'environnement pour la sécurité des clés et URL de base de données",
+                    "Validé avec les suites de collections Insomnia et Postman"
+                ],
+                "github": "https://github.com/hilalinabil/crud_api",
+                "demo": "#",
+                "image": "assets/project15.png"
             }
         ],
-        experiences: [
+        "experiences": [
             {
-                position: "Ingénieur Prompt (Freelance)",
-                company: "Indépendant / À distance",
-                duration: "Oct 2024 - Janv 2025",
-                description: "Conception, structuration et évaluation d'architectures de prompts et d'instructions système complexes pour générer des données structurées au format JSON via des modèles de langage (LLM).",
-                achievements: [
+                "position": "Stagiaire Développeur Full Stack & DevOps",
+                "company": "Nour Focus",
+                "companyLink": "https://nourfocus.com/?lang=en",
+                "duration": "Juil 2026 - Août 2026",
+                "description": "Conception et développement d'une plateforme d'entreprise pour la gestion du transport et de la logistique (TMS) permettant la centralisation de la flotte, des chauffeurs et des missions.",
+                "achievements": [
+                    "Implémentation d'une architecture monolithique modulaire (Spring Boot 3, Java 21) couplée à des microservices autonomes d'authentification (JWT/RBAC) et de notifications.",
+                    "Développement d'une interface web réactive (React, TypeScript, Material UI) avec intégration de cartes interactives (Leaflet) pour le suivi des véhicules et missions en temps réel.",
+                    "Mise en place d'une infrastructure conteneurisée (Docker Compose, Nginx) et intégration d'une pile d'observabilité complète (Prometheus, Grafana, Spring Actuator)."
+                ]
+            },
+            {
+                "position": "Ingénieur Prompt (Freelance)",
+                "company": "Indépendant / À distance",
+                "duration": "Oct 2024 - Janv 2025",
+                "description": "Conception, structuration et évaluation d'architectures de prompts et d'instructions système complexes pour générer des données structurées au format JSON via des modèles de langage (LLM).",
+                "achievements": [
                     "Création de prompts de production hautement structurés en appliquant des techniques avancées (Few-Shot learning, Chain-of-Thought, contraintes système) pour garantir des sorties déterministes et de haute qualité.",
                     "Définition et validation de schémas JSON stricts pour les entrées et sorties des modèles, assurant l'intégrité des données et éliminant les erreurs de parsing en production.",
                     "Évaluation rigoureuse des réponses des modèles à travers l'analyse de métriques de performance, réduisant de manière significative le taux d'hallucinations et la latence.",
@@ -645,84 +1685,94 @@ const portfolioData = {
                 ]
             },
             {
-                position: "Stagiaire en Ingénierie Logicielle",
-                company: "Entreprise de Transport",
-                duration: "Juil 2025 - Sept 2025",
-                description: "Développement d'une application de bureau intelligente pour la gestion d'entrepôt et l'optimisation des trajets afin de réduire les coûts logistiques.",
-                achievements: [
+                "position": "Stagiaire en Ingénierie Logicielle",
+                "company": "Entreprise de Transport",
+                "duration": "Juil 2024 - Sept 2024",
+                "description": "Développement d'une application de bureau intelligente pour la gestion d'entrepôt et l'optimisation des trajets afin de réduire les coûts logistiques.",
+                "achievements": [
                     "Conception et implémentation d'un tableau de bord de bureau PyQt5 supportant SQLite, MongoDB, MySQL et PostgreSQL via le pattern Factory.",
                     "Intégration d'algorithmes d'apprentissage par renforcement Q-Learning pour l'optimisation des trajets, réduisant la distance parcourue.",
                     "Mise en œuvre de threads de travail en arrière-plan avec QThread pour assurer une interface graphique réactive lors de calculs lourds."
                 ]
+            }
+        ],
+        "education": [
+            {
+                "degree": "Diplôme d'Ingénieur en Informatique et Génie Logiciel",
+                "university": "École Marocaine des Sciences de l'Ingénieur (EMSI), Casablanca",
+                "duration": "2024 - Présent",
+                "coursework": [
+                    "Génie Logiciel",
+                    "Développement Full-Stack",
+                    "Bases de Données & ORM",
+                    "Architecture Propre",
+                    "Conception Système"
+                ]
             },
             {
-                position: "Stagiaire Ingénieur",
-                company: "Office National de l'Électricité et de l'Eau Potable (ONEE)",
-                duration: "Juil 2023 - Sept 2023",
-                description: "Observation des pratiques industrielles clés et contribution à la conception de bases de données pour l'analyse de la production d'énergie.",
-                achievements: [
-                    "Contribution à la conception et à la mise en œuvre d'un système de base de données pour suivre et analyser les indicateurs de production d'énergie.",
-                    "Assistance dans la collecte, le nettoyage et le prétraitement des données pour soutenir la prise de décision stratégique.",
-                    "Acquisition d'une expérience pratique des opérations industrielles, de la planification des flux et de l'analyse des données."
+                "degree": "Génie Systèmes Énergétiques",
+                "university": "École Nationale Supérieure d'Arts et Métiers (ENSAM), Rabat",
+                "duration": "2022 - 2024",
+                "coursework": [
+                    "Ingénierie des Systèmes",
+                    "Modélisation Mathématique",
+                    "Thermodynamique",
+                    "Analyse Numérique",
+                    "Systèmes de Contrôle"
+                ]
+            },
+            {
+                "degree": "Classes Préparatoires aux Grandes Écoles (CPGE) - PSI",
+                "university": "Lycée Mohammed V, Casablanca",
+                "duration": "2019 - 2022",
+                "coursework": [
+                    "Mathématiques Approfondies",
+                    "Physique & Chimie",
+                    "Sciences de l'Ingénieur",
+                    "Bases de l'Informatique"
+                ]
+            },
+            {
+                "degree": "Baccalauréat en Sciences Mathématiques-A (Mention: Bien)",
+                "university": "Lycée JAFAAR EL FASSI EL FIHRI, Casablanca",
+                "duration": "2019",
+                "coursework": [
+                    "Mathématiques Approfondies",
+                    "Physique & Chimie",
+                    "Français & Anglais"
                 ]
             }
         ],
-        education: [
+        "certifications": [
             {
-                degree: "Diplôme d'Ingénieur en Informatique et Génie Logiciel",
-                university: "École Marocaine des Sciences de l'Ingénieur (EMSI), Casablanca",
-                duration: "2024 - Présent",
-                coursework: ["Génie Logiciel", "Développement Full-Stack", "Bases de Données & ORM", "Architecture Propre", "Conception Système"]
+                "title": "Python for Data Science, AI & Development",
+                "issuer": "IBM (Coursera)",
+                "date": "Déc 2023",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_python_ds_ibm"
             },
             {
-                degree: "Génie Systèmes Énergétiques",
-                university: "École Nationale Supérieure d'Arts et Métiers (ENSAM), Rabat",
-                duration: "2022 - 2024",
-                coursework: ["Ingénierie des Systèmes", "Modélisation Mathématique", "Thermodynamique", "Analyse Numérique", "Systèmes de Contrôle"]
+                "title": "Interactivity with JavaScript",
+                "issuer": "University of Michigan (Coursera)",
+                "date": "Janv 2025",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_js_interactivity_michigan"
             },
             {
-                degree: "Classes Préparatoires aux Grandes Écoles (CPGE) - PSI",
-                university: "Lycée Mohammed V, Casablanca",
-                duration: "2019 - 2022",
-                coursework: ["Mathématiques Approfondies", "Physique & Chimie", "Sciences de l'Ingénieur", "Bases de l'Informatique"]
+                "title": "The Unix Workbench",
+                "issuer": "Johns Hopkins University (Coursera)",
+                "date": "Janv 2025",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_unix_workbench_jhu"
             },
             {
-                degree: "Baccalauréat en Sciences Mathématiques-A",
-                university: "Lycée JAFAAR EL FASSI EL FIHRI, Casablanca",
-                duration: "2019",
-                coursework: ["Mathématiques Approfondies", "Physique & Chimie", "Français & Anglais"]
-            }
-        ],
-        certifications: [
-            {
-                title: "Python pour la Science des Données, l'IA et le Développement",
-                issuer: "IBM (Coursera)",
-                date: "Déc 2023",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_python_ds_ibm"
+                "title": "Introduction à la programmation orientée objet (en C++)",
+                "issuer": "EPFL (Coursera)",
+                "date": "Janv 2025",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_cpp_oop_epfl"
             },
             {
-                title: "Interactivité avec JavaScript",
-                issuer: "University of Michigan (Coursera)",
-                date: "Jan 2025",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_js_interactivity_michigan"
-            },
-            {
-                title: "L'atelier de travail Unix (The Unix Workbench)",
-                issuer: "Johns Hopkins University (Coursera)",
-                date: "Jan 2025",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_unix_workbench_jhu"
-            },
-            {
-                title: "Introduction à la programmation orientée objet (en C++)",
-                issuer: "EPFL (Coursera)",
-                date: "Jan 2025",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_cpp_oop_epfl"
-            },
-            {
-                title: "Introduction au Big Data",
-                issuer: "University of California San Diego (Coursera)",
-                date: "Juin 2026",
-                link: "https://www.coursera.org/account/accomplishments/verify/cert_intro_big_data_ucsd"
+                "title": "Introduction to Big Data",
+                "issuer": "University of California San Diego (Coursera)",
+                "date": "Juin 2026",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_intro_big_data_ucsd"
             }
         ]
     }
@@ -755,6 +1805,10 @@ const uiTranslations = {
         "skills-tab-database": "Database",
         "skills-tab-cloud": "Cloud",
         "skills-tab-devops": "DevOps",
+        "skills-tab-observability": "Observability",
+        "skills-tab-security": "Security",
+        "skills-tab-architecture": "Architecture",
+        "skills-tab-ai": "AI & ML",
         "skills-tab-tools": "Tools",
         "experience-title": "Professional Experience",
         "experience-subtitle": "My professional career path and key contributions",
@@ -821,6 +1875,10 @@ const uiTranslations = {
         "skills-tab-database": "Bases de données",
         "skills-tab-cloud": "Cloud",
         "skills-tab-devops": "DevOps",
+        "skills-tab-observability": "Observabilité",
+        "skills-tab-security": "Sécurité",
+        "skills-tab-architecture": "Architecture",
+        "skills-tab-ai": "IA & ML",
         "skills-tab-tools": "Outils",
         "experience-title": "Expérience professionnelle",
         "experience-subtitle": "Mon parcours professionnel et mes contributions clés",
@@ -1123,7 +2181,7 @@ function renderTimeline() {
                     <div class="timeline-header">
                         <div class="timeline-title-row">
                             <h4 class="timeline-role">${exp.position}</h4>
-                            <span class="timeline-company">${exp.company}</span>
+                            <span class="timeline-company">${exp.companyLink ? `<a href="${exp.companyLink}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">${exp.company}</a>` : exp.company}</span>
                         </div>
                         <span class="timeline-date">${exp.duration}</span>
                     </div>
