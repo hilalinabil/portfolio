@@ -262,11 +262,11 @@ const portfolioData = {
             },
             {
                 "label": "Projects Completed",
-                "value": "18+"
+                "value": "20+"
             },
             {
                 "label": "Certifications",
-                "value": "5"
+                "value": "7"
             },
             {
                 "label": "Core Technologies",
@@ -486,6 +486,58 @@ const portfolioData = {
             }
         ],
         "projects": [
+            {
+                "title": "Agentic Pharmacology Research Assistant",
+                "category": "Full Stack",
+                "description": "Tool-calling RAG agent that answers pharmacology questions strictly from FDA DailyMed and MedlinePlus sources, with a planner → researcher → writer → critic pipeline and line-level citations that are validated in code.",
+                "technologies": [
+                    "Python 3.13",
+                    "FastAPI",
+                    "OpenAI Function Calling",
+                    "Embeddings / RAG",
+                    "NumPy",
+                    "Pydantic v2",
+                    "React 18",
+                    "Vite",
+                    "pytest",
+                    "Docker"
+                ],
+                "features": [
+                    "5-stage agentic pipeline: LLM planner, tool-calling research loop, grounded answer writer, critic review and one revision",
+                    "Evidence ledger that accepts a [file.md:Lx-Ly] citation only if it matches a passage the agent actually retrieved",
+                    "Hybrid critic combining deterministic checks with an LLM claim-by-claim review of unsupported claims and missing coverage",
+                    "FastAPI service with a React UI showing the agent trace, fully offline tests and a versioned evaluation harness"
+                ],
+                "github": "https://github.com/hilalinabil/agentic-research-assistant-assigment",
+                "demo": "#",
+                "image": "assets/project19.svg"
+            },
+            {
+                "title": "TicketFlow: Spring Cloud Microservices",
+                "category": "Backend",
+                "description": "Event ticketing backend built as 7 Spring Boot 4 / Spring Cloud microservices with an API gateway, Eureka discovery, Git-backed Config Server, OpenFeign calls protected by Resilience4j and Kafka domain events.",
+                "technologies": [
+                    "Java 21",
+                    "Spring Boot 4",
+                    "Spring Cloud Gateway",
+                    "Eureka",
+                    "Config Server",
+                    "OpenFeign",
+                    "Resilience4j",
+                    "Apache Kafka",
+                    "MySQL",
+                    "Docker Compose"
+                ],
+                "features": [
+                    "Gateway, Eureka and Config Server plus customer, event, booking and notification services, each with its own database",
+                    "Booking orchestration over OpenFeign with atomic seat reservation and compensation when the booking save fails",
+                    "One Resilience4j circuit breaker per dependency, with a custom Actuator health indicator for Spring Boot 4",
+                    "Kafka KRaft events consumed idempotently, with tests running without Docker and CI on GitHub Actions"
+                ],
+                "github": "https://github.com/hilalinabil/project_spring_DSI_G1",
+                "demo": "#",
+                "image": "assets/project20.svg"
+            },
             {
                 "title": "Enterprise Transport Management System (TMS)",
                 "category": "Full Stack",
@@ -1008,6 +1060,18 @@ const portfolioData = {
                 "issuer": "University of California San Diego (Coursera)",
                 "date": "Jun 2026",
                 "link": "https://www.coursera.org/account/accomplishments/verify/cert_intro_big_data_ucsd"
+            },
+            {
+                "title": "Agile Project Management",
+                "issuer": "Google (Coursera)",
+                "date": "Jun 2026",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_project_managementt"
+            },
+            {
+                "title": "Introduction to Red Hat Enterprise Linux Administration",
+                "issuer": "Red Hat (Coursera)",
+                "date": "Oct 2026",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_Linux_Admn"
             }
         ]
     },
@@ -1027,11 +1091,11 @@ const portfolioData = {
             },
             {
                 "label": "Projets Réalisés",
-                "value": "18+"
+                "value": "20+"
             },
             {
                 "label": "Certifications",
-                "value": "5"
+                "value": "7"
             },
             {
                 "label": "Technologies Clés",
@@ -1251,6 +1315,58 @@ const portfolioData = {
             }
         ],
         "projects": [
+            {
+                "title": "Assistant de Recherche Pharmacologique Agentique",
+                "category": "Full Stack",
+                "description": "Agent RAG à appels d'outils qui répond aux questions de pharmacologie uniquement à partir de sources FDA DailyMed et MedlinePlus, avec un pipeline planificateur → chercheur → rédacteur → critique et des citations à la ligne près validées par le code.",
+                "technologies": [
+                    "Python 3.13",
+                    "FastAPI",
+                    "OpenAI Function Calling",
+                    "Embeddings / RAG",
+                    "NumPy",
+                    "Pydantic v2",
+                    "React 18",
+                    "Vite",
+                    "pytest",
+                    "Docker"
+                ],
+                "features": [
+                    "Pipeline agentique en 5 étapes : planificateur LLM, boucle de recherche par appels d'outils, rédaction ancrée, revue critique et une révision",
+                    "Registre de preuves qui n'accepte une citation [fichier.md:Lx-Ly] que si elle correspond à un passage réellement récupéré",
+                    "Critique hybride combinant des contrôles déterministes et une revue LLM affirmation par affirmation",
+                    "Service FastAPI avec interface React affichant la trace de l'agent, tests entièrement hors ligne et banc d'évaluation versionné"
+                ],
+                "github": "https://github.com/hilalinabil/agentic-research-assistant-assigment",
+                "demo": "#",
+                "image": "assets/project19.svg"
+            },
+            {
+                "title": "TicketFlow : Microservices Spring Cloud",
+                "category": "Backend",
+                "description": "Backend de billetterie d'événements composé de 7 microservices Spring Boot 4 / Spring Cloud avec passerelle API, découverte Eureka, Config Server adossé à Git, appels OpenFeign protégés par Resilience4j et événements Kafka.",
+                "technologies": [
+                    "Java 21",
+                    "Spring Boot 4",
+                    "Spring Cloud Gateway",
+                    "Eureka",
+                    "Config Server",
+                    "OpenFeign",
+                    "Resilience4j",
+                    "Apache Kafka",
+                    "MySQL",
+                    "Docker Compose"
+                ],
+                "features": [
+                    "Gateway, Eureka et Config Server plus services client, événement, réservation et notification, chacun avec sa propre base",
+                    "Orchestration des réservations via OpenFeign avec réservation atomique des places et compensation en cas d'échec",
+                    "Un circuit breaker Resilience4j par dépendance, avec un indicateur de santé Actuator personnalisé pour Spring Boot 4",
+                    "Événements Kafka (KRaft) consommés de façon idempotente, tests sans Docker et CI sur GitHub Actions"
+                ],
+                "github": "https://github.com/hilalinabil/project_spring_DSI_G1",
+                "demo": "#",
+                "image": "assets/project20.svg"
+            },
             {
                 "title": "Système de Gestion du Transport d'Entreprise (TMS)",
                 "category": "Full Stack",
@@ -1773,6 +1889,18 @@ const portfolioData = {
                 "issuer": "University of California San Diego (Coursera)",
                 "date": "Juin 2026",
                 "link": "https://www.coursera.org/account/accomplishments/verify/cert_intro_big_data_ucsd"
+            },
+            {
+                "title": "Agile Project Management",
+                "issuer": "Google (Coursera)",
+                "date": "Juin 2026",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_project_managementt"
+            },
+            {
+                "title": "Introduction to Red Hat Enterprise Linux Administration",
+                "issuer": "Red Hat (Coursera)",
+                "date": "Oct 2026",
+                "link": "https://www.coursera.org/account/accomplishments/verify/cert_Linux_Admn"
             }
         ]
     }
