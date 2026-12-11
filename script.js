@@ -487,6 +487,35 @@ const portfolioData = {
         ],
         "projects": [
             {
+                "title": "Intelligent University Knowledge & Service Platform",
+                "category": "Full Stack",
+                "description": "Containerized university platform built as Spring Boot 4 / Spring Cloud microservices with Kafka event-driven workflows, a Python RAG assistant (LangChain + pgvector + Ollama) that answers with citations from only the documents each user may read, and an Angular 21 front end.",
+                "technologies": [
+                    "Java 21",
+                    "Spring Boot 4",
+                    "Spring Cloud",
+                    "Apache Kafka",
+                    "Python / FastAPI",
+                    "LangChain",
+                    "pgvector",
+                    "Ollama",
+                    "Angular 21",
+                    "PostgreSQL 17",
+                    "Docker Compose",
+                    "Prometheus / Grafana"
+                ],
+                "features": [
+                    "8 Spring Boot business services behind Nginx and Spring Cloud Gateway, with Eureka discovery, Config Server and a database per service",
+                    "RS256 JWT with dynamic, department-scoped RBAC enforced in every service, refresh token rotation and login lockout",
+                    "Reliable Kafka messaging: transactional outbox, idempotent consumers, dead-letter topics and a replay tool",
+                    "Access-filtered RAG assistant with citations: 100% fact accuracy and 0 access leaks on a 33-question benchmark",
+                    "Layered tests (JUnit + Testcontainers, pytest, Vitest, browser e2e) run in GitHub Actions on every push"
+                ],
+                "github": "https://github.com/hilalinabil/pfa-smart-school-plat",
+                "demo": "#",
+                "image": "assets/project21.svg"
+            },
+            {
                 "title": "Agentic Pharmacology Research Assistant",
                 "category": "Full Stack",
                 "description": "Tool-calling RAG agent that answers pharmacology questions strictly from FDA DailyMed and MedlinePlus sources, with a planner → researcher → writer → critic pipeline and line-level citations that are validated in code.",
@@ -1315,6 +1344,35 @@ const portfolioData = {
             }
         ],
         "projects": [
+            {
+                "title": "Plateforme Universitaire Intelligente de Connaissances et de Services",
+                "category": "Full Stack",
+                "description": "Plateforme universitaire conteneurisée en microservices Spring Boot 4 / Spring Cloud, avec des workflows événementiels Kafka, un assistant RAG en Python (LangChain + pgvector + Ollama) qui répond avec des citations issues uniquement des documents accessibles à chaque utilisateur, et un front-end Angular 21.",
+                "technologies": [
+                    "Java 21",
+                    "Spring Boot 4",
+                    "Spring Cloud",
+                    "Apache Kafka",
+                    "Python / FastAPI",
+                    "LangChain",
+                    "pgvector",
+                    "Ollama",
+                    "Angular 21",
+                    "PostgreSQL 17",
+                    "Docker Compose",
+                    "Prometheus / Grafana"
+                ],
+                "features": [
+                    "8 services métier Spring Boot derrière Nginx et Spring Cloud Gateway, avec découverte Eureka, Config Server et une base par service",
+                    "JWT RS256 avec RBAC dynamique par département appliqué dans chaque service, rotation des refresh tokens et verrouillage de connexion",
+                    "Messagerie Kafka fiable : transactional outbox, consommateurs idempotents, topics de lettres mortes et outil de rejeu",
+                    "Assistant RAG filtré par droits d'accès avec citations : 100 % d'exactitude factuelle et 0 fuite d'accès sur un banc de 33 questions",
+                    "Tests en couches (JUnit + Testcontainers, pytest, Vitest, e2e navigateur) exécutés sur GitHub Actions à chaque push"
+                ],
+                "github": "https://github.com/hilalinabil/pfa-smart-school-plat",
+                "demo": "#",
+                "image": "assets/project21.svg"
+            },
             {
                 "title": "Assistant de Recherche Pharmacologique Agentique",
                 "category": "Full Stack",
